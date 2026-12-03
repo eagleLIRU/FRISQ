@@ -1,0 +1,312 @@
+/*
+ * Windows 95 components used across the application pages (everything except the Blog, which lives in win95.css).
+ * Imported into the "components" layer, so Tailwind utilities on an element can still adjust size and spacing.
+ */
+
+/* ───────── application window ───────── */
+.w95-appwin {
+  max-width: none;
+  margin: 0 auto;
+}
+.w95-client {
+  padding: 20px;
+  background: var(--silver);
+}
+.w95-client:focus {
+  outline: none;
+}
+.w95-toolbar-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  padding: 0 6px;
+}
+.w95-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 2px 10px;
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.w95-pill.is-bad {
+  color: var(--color-bad);
+}
+.w95-statusbar {
+  display: flex;
+  gap: 3px;
+  padding-top: 3px;
+  font-size: 14px;
+}
+.w95-cell.w95-sunk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 1px 8px;
+  border-width: 1px;
+  box-shadow: none;
+  color: #202020;
+}
+.w95-led {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #000;
+}
+.w95-led.is-ok {
+  background: #00c000;
+}
+.w95-led.is-bad {
+  background: #ff0000;
+}
+
+/* ───────── property-sheet tabs ───────── */
+.w95-tablist {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0;
+  padding: 4px 4px 0;
+  margin-bottom: -2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.w95-tabbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  padding: 3px 12px 5px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) transparent var(--hi);
+  box-shadow: inset 1px 1px #dfdfdf, inset -1px 0 var(--lo);
+  white-space: nowrap;
+}
+.w95-tabbtn[aria-selected="true"] {
+  z-index: 3;
+  margin-top: 0;
+  margin-bottom: -2px;
+  padding-top: 6px;
+  font-weight: 700;
+}
+.w95-tabpanel {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf;
+}
+.w95-tabpanel:focus {
+  outline: none;
+}
+
+/* ───────── progress bars: sunken trough, solid blocks ───────── */
+.w95-progress {
+  height: 22px;
+  padding: 2px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px var(--shade);
+}
+.w95-progress.is-thin {
+  height: 16px;
+  padding: 1px;
+}
+.w95-bar {
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' preserveAspectRatio='none'%3E%3Crect width='8' height='10' fill='%23000080'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 10px 100%;
+}
+.w95-bar.is-ok {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' preserveAspectRatio='none'%3E%3Crect width='8' height='10' fill='%23006000'/%3E%3C/svg%3E");
+}
+.w95-bar.is-warn {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' preserveAspectRatio='none'%3E%3Crect width='8' height='10' fill='%23808000'/%3E%3C/svg%3E");
+}
+.w95-bar.is-bad {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' preserveAspectRatio='none'%3E%3Crect width='8' height='10' fill='%23c00000'/%3E%3C/svg%3E");
+}
+
+/* ───────── small labels ───────── */
+.w95-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 2px 8px;
+  background: var(--silver);
+  border: 1px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ───────── message boxes ───────── */
+.w95-dialog {
+  padding: 3px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf, 5px 5px 0 rgba(0, 0, 0, 0.35);
+}
+.w95-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ───────── option buttons (scan mode) ───────── */
+.w95-option {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf;
+  cursor: pointer;
+}
+.w95-option.is-selected {
+  background: #d4d4d4;
+  border-color: var(--shade) var(--hi) var(--hi) var(--shade);
+  box-shadow: inset 1px 1px var(--lo);
+}
+.w95-option:has(:focus-visible) {
+  outline: 1px dotted #000;
+  outline-offset: -6px;
+}
+
+/* ───────── MS-DOS prompt: black screen, the 16-colour text palette ───────── */
+.w95-dos {
+  --color-fg: #c0c0c0;
+  --color-dim: #b0b0b0;
+  --color-faint: #a0a0a0;
+  --color-accent: #55ffff;
+  --color-ok: #55ff55;
+  --color-warn: #ffff55;
+  --color-bad: #ff7070;
+  --color-sunken: #000000;
+  --color-raised: #303030;
+  --color-line: #606060;
+  --color-line-strong: #909090;
+  --color-syn-violet: #ff80ff;
+  --color-syn-cyan: #55ffff;
+  --color-syn-orange: #ffb040;
+  --color-syn-pink: #ff80c0;
+  background: #000;
+  color: #c0c0c0;
+  font-family: var(--font-mono);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.w95-dos ::selection {
+  background: #c0c0c0;
+  color: #000;
+}
+/* A new line "types" across the screen: the text is in the page at once, only its reveal is animated. */
+.w95-type-line {
+  animation: w95-type 0.4s steps(28, end) both;
+}
+@keyframes w95-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ───────── typewriter headings ───────── */
+.w95-typed {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ───────── tables: raised column heads, white list area ───────── */
+.w95-client table {
+  border-collapse: collapse;
+}
+.w95-client .panel table {
+  background: #fff;
+}
+.w95-client thead th {
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  color: var(--ink);
+  font-weight: 700;
+}
+.w95-client tbody tr:hover {
+  background: #dcdcf0;
+}
+
+/* ───────── narrow screens ───────── */
+@media (max-width: 719px) {
+  .w95-toolbar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .w95-tool {
+    flex: 1 1 56px;
+    min-width: 56px;
+    padding: 5px 2px;
+    font-size: 14px;
+  }
+  .w95-toolbar-end {
+    flex: 1 0 100%;
+    margin-left: 0;
+    padding: 2px 0 0;
+  }
+  .w95-pill {
+    flex: 1;
+    justify-content: center;
+  }
+  .w95-client {
+    padding: 12px;
+  }
+}
+
+/* The FRISQ wordmark in the application toolbar: wide screens only, so the navigation never gets squeezed. */
+.w95-toolbar-end .w95-brand {
+  display: none;
+  padding: 0 18px 0 8px;
+}
+@media (min-width: 1000px) {
+  .w95-toolbar-end .w95-brand {
+    display: flex;
+  }
+}
+
+/* FRISQ header lockup: logo mark, then the wordmark in a squared geometric face that matches the logo. */
+.frisk-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #000080;
+}
+.frisk-lockup-mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.frisk-lockup-word {
+  font-family: "Exo 2", "JetBrains Mono Variable", sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}

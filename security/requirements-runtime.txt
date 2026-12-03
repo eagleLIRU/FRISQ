@@ -1,0 +1,4 @@
+# The controller needs only the standard library. Reuse the installed Playwright package.
+# Actual API fixtures were executed here with Playwright 1.57.0.
+# Browser network routing requires a compatible version with route_web_socket.
+playwright==1.57.0

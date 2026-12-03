@@ -1,0 +1,61 @@
+# Local supplemental indicators. Review and validate against the installed Semgrep version.
+# Not a comprehensive ruleset. Results require contextual triage.
+rules:
+  - id: frisq-python-dynamic-eval
+    languages: [python]
+    severity: WARNING
+    message: Review dynamically evaluated code and its trust boundary.
+    pattern: eval(...)
+    metadata: {cwe: CWE-95}
+  - id: frisq-python-dynamic-exec
+    languages: [python]
+    severity: WARNING
+    message: Review dynamic execution and its input provenance.
+    pattern: exec(...)
+    metadata: {cwe: CWE-95}
+  - id: frisq-python-shell-true
+    languages: [python]
+    severity: WARNING
+    message: Review shell command arguments and trust boundary.
+    pattern-either:
+      - pattern: subprocess.run(..., shell=True, ...)
+      - pattern: subprocess.Popen(..., shell=True, ...)
+      - pattern: subprocess.call(..., shell=True, ...)
+    metadata: {cwe: CWE-78}
+  - id: frisq-python-tls-disabled
+    languages: [python]
+    severity: WARNING
+    message: Review disabled TLS certificate verification in context.
+    pattern-either:
+      - pattern: requests.get(..., verify=False, ...)
+      - pattern: requests.post(..., verify=False, ...)
+      - pattern: requests.request(..., verify=False, ...)
+    metadata: {cwe: CWE-295}
+  - id: frisq-python-pickle-deserialization
+    languages: [python]
+    severity: WARNING
+    message: Review whether serialized data comes from a trusted source.
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+    metadata: {cwe: CWE-502}
+  - id: frisq-js-dynamic-eval
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review dynamic evaluation and the input trust boundary.
+    pattern: eval(...)
+    metadata: {cwe: CWE-95}
+  - id: frisq-js-html-sink
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review whether HTML is trusted or safely sanitised.
+    pattern: $ELEMENT.innerHTML = $VALUE
+    metadata: {cwe: CWE-79}
+  - id: frisq-js-shell-command
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review command construction and input trust boundary.
+    pattern-either:
+      - pattern: child_process.exec(...)
+      - pattern: child_process.execSync(...)
+    metadata: {cwe: CWE-78}

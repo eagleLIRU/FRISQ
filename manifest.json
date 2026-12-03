@@ -1,0 +1,62 @@
+{
+  "src/index.css": {
+    "before": "57110ed348803c832d284537d23b4e4ef61bd0c623625edc95ec65da6837d0cf",
+    "after": "31fdfe721fef281e5f40bcb5385726c82e180173e2a71d2f222cdeba3d562b2c"
+  },
+  "src/lib/useDocumentTitle.ts": {
+    "before": "587fa1a898364cc948c59f9597f61f90f97ba1463584a1f13dfc84cd320ebe27",
+    "after": "7d24b2682a8e2a763763491e88437c32d7be075e2ba2c1d31905137c656d6da3"
+  },
+  "src/components/AppShell.tsx": {
+    "before": "78fd5e0f6f55f1eb8e93fcd0425f446539b0bcbb14a1dc40397f248ddee92cb8",
+    "after": "0fa496cd6905c58e0899ad7b62daf7ae435aaabb69d6ef36e70a7b4e658f8b84"
+  },
+  "src/routes/Dashboard.tsx": {
+    "before": "7a38ca283847ef93c8e28bd6704b62377f1acabf8eec848afbda565f67ae1372",
+    "after": "a3ed88d1d21df1f6f940601a6b7c0b5726cd48686e6d12ddd93af5005f4c60e1"
+  },
+  "src/routes/ScanPage.tsx": {
+    "before": "db93d76b15384026f17431a85b992cec5564ab326447d805d602fc3b938590e4",
+    "after": "adc414459979aa56fcedbf6e526db60bbb2473750000b9926d3fcb1f5094dc41"
+  },
+  "src/routes/LocalWorkspace.tsx": {
+    "before": "ca70c1ab37f61043579376ce6a3c1f218b5b9fb19d2127e0eb27441b6fbf7e15",
+    "after": "3168dc439a7e57b60a320547a330a6aa9ac98723ad9c4630f0484efbfa22c2d1"
+  },
+  "src/routes/History.tsx": {
+    "before": "513e49e3cc57f041658ab79c68240caa0277a5e8fd60031a049888de7cbccb76",
+    "after": "b1f677552cf468be32647ae73fa9380ca6117c7afd81759fb4c4c727d0846e74"
+  },
+  "tests/e2e/blog.spec.ts": {
+    "before": "a80471471c3d807e01315f28402effd7f1a6c4cce4b8678932d8ae60416ee370",
+    "after": "7b8fde6eb4e1bc23cf799c5084fc7231875a7f5b1487a0d9ef5818d391578da8"
+  },
+  "tests/e2e/a11y.spec.ts": {
+    "before": "644fac9b2e5eee937dc36f6fcbe2dc577407fa568357e2e128836f4a78b7e01a",
+    "after": "c4d7f11de9950b8b3880a378e9b0d578749cb502ee80681f52cb3a9abd56fb89"
+  },
+  "tests/e2e/journey.spec.ts": {
+    "before": "5f11f86e534aeded2c9d691a02737e7541af42dc7a1ae18ae3571753a8eb566a",
+    "after": "65e6e7ec3579d503e7751c2896dcafa5c28a9c70f9a619af14b3b6e285cd5cfd"
+  },
+  "tests/e2e/unified-dashboard.spec.ts": {
+    "before": null,
+    "after": "227d9b82c5df3480b6b238ca0ad602b1ed0453187be0c6dd363bf9e827e641d1"
+  },
+  "tests/e2e/helpers.ts": {
+    "before": "93f3477be83ceec1c8227e15681008deff85dd30f3353a3cb6c5cf5516f6588e",
+    "after": "06d6a4f889235bf7f2f76ccbcbcd21e925f1d06fa7c78e89aad5d93165e4cf71"
+  },
+  "tests/e2e/resilience.spec.ts": {
+    "before": "8544dc3396122d6098d6f31bf0d083abcb65b4e523fbdaa0f367113ca65241dc",
+    "after": "1519badda082f5328b4bbc1ef32749a90df8b3bb11a108aed8222da96d435f12"
+  },
+  "tests/e2e/pages.spec.ts": {
+    "before": "5fe8d91b9189803a5ed38fef25a9e81ce6249f3bc5d26d8379eb5759581ec2b5",
+    "after": "a25d88aa25d3d06d3a855f5aa9583bd41588ae7699c6b61877e5233a2afd141d"
+  },
+  "tests/e2e/responsive.spec.ts": {
+    "before": "61d2332f6136857797366f23b8a76a13b2bbed57eb7981c7a53189845ea56965",
+    "after": "85ca63cc72b81b8b0c0f7c25171df9daf3d97c656de2b6765dd3f15a28a998bb"
+  }
+}

@@ -1,0 +1,32 @@
+rules:
+  - id: frisq-python-shell-true
+    languages: [python]
+    severity: ERROR
+    message: Review subprocess shell execution.
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.run(..., shell=True, ...)
+          - pattern: subprocess.Popen(..., shell=True, ...)
+  - id: frisq-python-eval
+    languages: [python]
+    severity: WARNING
+    message: Review dynamic code evaluation.
+    pattern: eval(...)
+  - id: frisq-js-eval
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review dynamic code evaluation.
+    pattern: eval(...)
+  - id: frisq-js-innerhtml
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review HTML insertion for sanitization.
+    pattern: $X.innerHTML = $Y
+  - id: frisq-python-insecure-tls
+    languages: [python]
+    severity: ERROR
+    message: Review disabled TLS verification.
+    patterns:
+      - pattern-either:
+          - pattern: requests.get(..., verify=False, ...)
+          - pattern: requests.post(..., verify=False, ...)

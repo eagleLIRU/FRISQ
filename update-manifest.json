@@ -1,0 +1,140 @@
+[
+  {
+    "path": "security/fixtures/intelligence/broken.html",
+    "before": null,
+    "previous_update": "7b58d9e051cf12f10e5b17e6e41e3d7fdd44362654dc6f79de0111c8a5eed00f",
+    "after": "7b58d9e051cf12f10e5b17e6e41e3d7fdd44362654dc6f79de0111c8a5eed00f"
+  },
+  {
+    "path": "security/fixtures/intelligence/index.html",
+    "before": null,
+    "previous_update": "eea6aad0e5240393ea514700798fdb11f80ffa9582ed62072c7fbdbe67ebde93",
+    "after": "eea6aad0e5240393ea514700798fdb11f80ffa9582ed62072c7fbdbe67ebde93"
+  },
+  {
+    "path": "security/fixtures/intelligence/profile.html",
+    "before": null,
+    "previous_update": "20e729650e99800023baac20c2739a5947917359d33383094bb0db6c81413ec0",
+    "after": "20e729650e99800023baac20c2739a5947917359d33383094bb0db6c81413ec0"
+  },
+  {
+    "path": "security/local/intelligence.py",
+    "before": null,
+    "previous_update": "d5d2b6d0deff93a06db5a5f64f6f808b7e270a3110c9356437ac8616f23bf662",
+    "after": "73d1f43692061e527e88acfb5cb1c09b9ddfa6c6b6636c813f5496d4a6f5c25a"
+  },
+  {
+    "path": "security/local/service.py",
+    "before": "e34206e9324073e59fc646b6d5ace43f6e2d9a25db5e8fbdc8c3df77ebb86d7b",
+    "previous_update": "15a3e2b69adeff63f6ab0512e4c87024bb0b0320431ecf2145cfb7f6e79d1182",
+    "after": "2588df28989c8fa546b5c47eb285bdc9097e5075b1fdf4b6232d60bcebf99a0a"
+  },
+  {
+    "path": "security/local/worker.py",
+    "before": "8aad5d97c8aa503d020d233a4d3581f0c18660ff763dfbef667fb21f1e7700db",
+    "previous_update": "d0ef4e213a5f4ab09889a67c920ba12210d7111c41a33938e98f2f76684afefc",
+    "after": "6c0e46e985462a6759bd3ebbb0afc52f87f63727e9f026221adb3b05828c902b"
+  },
+  {
+    "path": "security/test_intelligence.py",
+    "before": null,
+    "previous_update": "9b6f217c91d43f27e4cf9467dce7ec82cee94a18b653e983eb96f5d0c6c8c7a7",
+    "after": "9b6f217c91d43f27e4cf9467dce7ec82cee94a18b653e983eb96f5d0c6c8c7a7"
+  },
+  {
+    "path": "security/test_intelligence_browser.py",
+    "before": null,
+    "previous_update": "6e86c21033af472f4ab81af3c879cadb3687332ccaa4693ab8b1e0848e7eadc9",
+    "after": "6e86c21033af472f4ab81af3c879cadb3687332ccaa4693ab8b1e0848e7eadc9"
+  },
+  {
+    "path": "security/test_local.py",
+    "before": "cb4ce8a9ff9ba7e777c638bd8a287dfc560e27da6b04228678e8c7c189a6e024",
+    "previous_update": "cb4ce8a9ff9ba7e777c638bd8a287dfc560e27da6b04228678e8c7c189a6e024",
+    "after": "63fe6aeb1c56ce85c5b433ccb217294dd030404321400447416dbf9c8a8044cb"
+  },
+  {
+    "path": "src/lib/localApi.ts",
+    "before": "030f44766cad4de33bfc22e7175e36d95cc0b87d5df7bb2ff5a9190c3aa7e9ed",
+    "previous_update": "a1c754900294edaa8f4a3951f2e3b288f4f8d287229dbc32b40e6c71be6b4d12",
+    "after": "a37f52203a96414eae41813f94dad7022bde20ff62796024e9d1960f74054fdd"
+  },
+  {
+    "path": "src/routes/LocalRun.tsx",
+    "before": "74b4bfc986a3858af534fcfa071c1bcc887d9b5ae5a1682a2784bb9774db6fbe",
+    "previous_update": "cca406d08d55b18749e274849ae723bbf37bba70ea6e10ccc7bf70cde72643a8",
+    "after": "34d5a814005dbbef51a6306ca6ae99b5c467a55a023bfdc9745b5ac226eadbd3"
+  },
+  {
+    "path": "src/routes/LocalWorkspace.tsx",
+    "before": "3168dc439a7e57b60a320547a330a6aa9ac98723ad9c4630f0484efbfa22c2d1",
+    "previous_update": "882a74fa99a10fb627f5eb4790f74160ec85fb806832dbe88f11f80481ad499f",
+    "after": "f9468af62c8dcd9a5bc46cba6f3704d9562bc64c627ee7c51432d44baf5e30f2"
+  },
+  {
+    "path": "src/routes/Dashboard.tsx",
+    "before": "a3ed88d1d21df1f6f940601a6b7c0b5726cd48686e6d12ddd93af5005f4c60e1",
+    "previous_update": "a3ed88d1d21df1f6f940601a6b7c0b5726cd48686e6d12ddd93af5005f4c60e1",
+    "after": "b6cec7e327d5d57f8c425229c3bc0a66b5f98d65b60bdc0dba15a4b1f7eb2bb4"
+  },
+  {
+    "path": "src/components/AppShell.tsx",
+    "before": "0fa496cd6905c58e0899ad7b62daf7ae435aaabb69d6ef36e70a7b4e658f8b84",
+    "previous_update": "0fa496cd6905c58e0899ad7b62daf7ae435aaabb69d6ef36e70a7b4e658f8b84",
+    "after": "aede741dcbd0b2ac5aa8b374e16f8fba798dc20cf8dcd94632a29d0e48460932"
+  },
+  {
+    "path": "src/index.css",
+    "before": "31fdfe721fef281e5f40bcb5385726c82e180173e2a71d2f222cdeba3d562b2c",
+    "previous_update": "31fdfe721fef281e5f40bcb5385726c82e180173e2a71d2f222cdeba3d562b2c",
+    "after": "76fea26fe45e450ccdb46651abd25222a4a9e88d03693397af005d97f74619ca"
+  },
+  {
+    "path": "security/local/public_discovery.py",
+    "before": null,
+    "previous_update": null,
+    "after": "1f408477d8fb05dfb83be0af4f978bade57dea7fa36029f455ad9f7095d777e3"
+  },
+  {
+    "path": "security/test_public_discovery.py",
+    "before": null,
+    "previous_update": null,
+    "after": "9940dcc8df9f28f89c8d144f23bf68c2505c513140e7bc3312daa074b1885ad6"
+  },
+  {
+    "path": "tests/e2e/unified-dashboard.spec.ts",
+    "before": "227d9b82c5df3480b6b238ca0ad602b1ed0453187be0c6dd363bf9e827e641d1",
+    "previous_update": "227d9b82c5df3480b6b238ca0ad602b1ed0453187be0c6dd363bf9e827e641d1",
+    "after": "6f1a6a84d534298e4d5e80a7ac6691dadcdfbd5e818ebf70b2e5b9048645d64a"
+  },
+  {
+    "path": "tests/e2e/local-setup.spec.ts",
+    "before": "d5d4f2260fda1edd47dfb1ab1fb1b16be555bb229c662866a3fdbaa9308c52b5",
+    "previous_update": "d5d4f2260fda1edd47dfb1ab1fb1b16be555bb229c662866a3fdbaa9308c52b5",
+    "after": "d78bcd42d0f7eec4545160fce20c5ea7ac773e42854886c99143b023cb5fbfe8"
+  },
+  {
+    "path": "src/lib/auditTarget.ts",
+    "before": null,
+    "previous_update": null,
+    "after": "e30f01ac0f5e9c46864970d9ee298f0b16da7598863bda38bffaf3acfb497e2e"
+  },
+  {
+    "path": "security/test_audit_target.py",
+    "before": null,
+    "previous_update": null,
+    "after": "bd9fb66ebdc41d4f2f4575ef7526fd8687816f2dc858059f55e268e0ff2c8765"
+  },
+  {
+    "path": "tests/unit/audit-target.test.ts",
+    "before": null,
+    "previous_update": null,
+    "after": "79d3e7cff75f64a1549d55e5df1baf96337fb240a479f19bbde4ec1b4aa02cd0"
+  },
+  {
+    "path": "tests/e2e/application-audit-wiring.spec.ts",
+    "before": null,
+    "previous_update": null,
+    "after": "c696a67c8c43d95d872083e806955beb2332475834da2f0dbd6738cd7b5219ef"
+  }
+]

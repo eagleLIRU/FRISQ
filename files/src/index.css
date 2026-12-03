@@ -1,0 +1,345 @@
+@import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+@import "./styles/win95.css" layer(components);
+@import "./styles/win95-app.css" layer(components);
+
+/*
+ * FRISQ runs as a Windows 95 desktop. This file is the design system's foundation:
+ *   1. Fonts: JetBrains Mono (self-hosted) everywhere, like a modern terminal, for body text, labels, headings and
+ *      the MS-DOS prompt; the bitmap "Pixelated MS Sans Serif" (MIT, from 98.css; see src/assets/fonts) only for the
+ *      FRISQ wordmark, at 3x its native size so it stays crisp.
+ *   2. Tokens: the original token names are kept, re-pointed at the Windows 95 palette, so every existing
+ *      Tailwind class (bg-panel, text-dim, border-line...) re-skins itself. No radii, no gradients, no blur.
+ *   3. Base + form controls + scrollbars, then the shared components in styles/win95.css.
+ * Status colours are chosen to reach 4.5:1 on both the silver face (#c0c0c0) and white.
+ */
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("./assets/fonts/ms_sans_serif.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("./assets/fonts/ms_sans_serif_bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+  --font-pixel: "Pixelated MS Sans Serif", "MS Sans Serif", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+
+  --color-canvas: #c0c0c0;
+  --color-panel: #c0c0c0;
+  --color-raised: #d4d4d4;
+  --color-sunken: #ffffff;
+  --color-line: #808080;
+  --color-line-strong: #404040;
+
+  --color-fg: #000000;
+  --color-dim: #1c1c1c;
+  --color-faint: #2c2c2c;
+
+  --color-accent: #000080;
+  --color-accent-ink: #ffffff;
+  --color-ok: #005000;
+  --color-warn: #704000;
+  --color-bad: #900000;
+
+  --color-syn-violet: #500080;
+  --color-syn-cyan: #005050;
+  --color-syn-orange: #703000;
+  --color-syn-pink: #800040;
+
+  --radius-ctl: 0px;
+  --radius-panel: 0px;
+  --radius-tag: 0px;
+
+  /* Terminal scale: body 16px, labels never below 14px, headings 22-36px. */
+  --text-xs: 14px;
+  --text-sm: 15px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+  --text-3xl: 30px;
+  --text-4xl: 34px;
+  --text-5xl: 36px;
+
+  --animate-fade-in: none;
+  --animate-rise: none;
+  --animate-shimmer: none;
+  --animate-pulse-soft: w95-blink 1.2s steps(1) infinite;
+}
+
+:root {
+  --silver: #c0c0c0;
+  --paper: #e4e4e4;
+  --hi: #ffffff;
+  --lo: #808080;
+  --shade: #404040;
+  --navy: #000080;
+  --desk: #1c2533;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ink: #101010;
+  --frisk-blue: #1c4fe0;
+  --ui: var(--font-sans);
+  --type: var(--font-mono);
+  --checker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' width='1' height='1' fill='%23c0c0c0'/%3E%3Crect y='1' width='1' height='1' fill='%23c0c0c0'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--desk) var(--grain);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-bottom: 64px; /* keep scrolled-to controls clear of the fixed taskbar */
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--desk) var(--grain);
+    background-attachment: fixed;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--navy);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -3px;
+  }
+  button, [role="button"], a, summary, label[for], select, input[type="checkbox"], input[type="radio"] {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+  code, kbd, pre, samp { font-family: var(--font-mono); }
+  h1 { font-family: var(--font-mono); font-weight: 700; }
+  /* Headings use the title-bar navy so they stand out from the grey panels. */
+  h1, h2, h3 { color: var(--color-accent); font-weight: 800; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .panel,
+  .panel-raised {
+    background: var(--color-panel);
+    border: 2px solid;
+    border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+    box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf;
+  }
+  .panel-raised { background: var(--color-raised); }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .eyebrow { font-size: 14px; font-weight: 700; color: var(--color-faint); }
+  .skeleton {
+    background: var(--checker);
+    border: 1px solid var(--lo);
+  }
+  /* Syntax colours for code-like text (terminal, prompt editor, evidence). */
+  .syn-key { color: var(--color-syn-violet); }
+  .syn-str { color: var(--color-syn-orange); }
+  .syn-fn { color: var(--color-accent); }
+  .syn-num { color: var(--color-syn-cyan); }
+  .syn-com { color: var(--color-faint); }
+  .syn-ok { color: var(--color-ok); }
+  .syn-warn { color: var(--color-warn); }
+  .syn-bad { color: var(--color-bad); }
+}
+
+/*
+ * Everything below is unlayered on purpose: it must win over Tailwind utilities that were written for the
+ * old look (rounded corners, blur, letter-spacing, native form controls).
+ */
+*, *::before, *::after { border-radius: 0 !important; }
+[class*="backdrop-blur"], [class*="backdrop:backdrop-blur"] { backdrop-filter: none !important; }
+.tracking-tight, .tracking-wide { letter-spacing: 0 !important; }
+.italic { font-style: normal; text-decoration: underline dotted; text-underline-offset: 2px; }
+/* Arbitrary pixel sizes written for the old look snap up to the readable scale (nothing under 13px). */
+[class*="text-[11"], [class*="text-[12"] { font-size: 14px !important; }
+[class*="text-[13"], [class*="text-[14"] { font-size: 15px !important; }
+[class*="text-[15"] { font-size: 16px !important; }
+[class*="text-[17"] { font-size: 18px !important; }
+/* Monospace (Fixedsys/Courier) runs a little larger than Tahoma to look the same size. */
+.w95-tag.font-mono { font-size: 14px; }
+
+/* Readability: labels, navigation, controls and headings are bold. */
+label:not(.w95-option), legend, th, summary, button, h2, h3, h4, .font-medium, .w95-tool, .w95-tag, .w95-tabbtn, .w95-cat, .w95-menu-btn, .w95-pill, .w95-cell { font-weight: 700; }
+.font-medium { font-weight: 700 !important; }
+
+/* More room inside panels, cards and windows. (Icons keep their exact pixel sizes: only padding changes.) */
+.p-3 { padding: 14px; }
+.p-4 { padding: 20px; }
+.p-5 { padding: 24px; }
+.p-6 { padding: 28px; }
+.px-3 { padding-inline: 14px; }
+.px-4 { padding-inline: 20px; }
+.px-5 { padding-inline: 24px; }
+.py-2 { padding-block: 10px; }
+.py-2\.5 { padding-block: 12px; }
+.py-3 { padding-block: 14px; }
+.py-4 { padding-block: 18px; }
+.leading-snug { line-height: 1.5; }
+.leading-relaxed { line-height: 1.65; }
+
+/* Busy indicators are hourglasses that flip, in two steps, instead of smooth spinners. */
+.animate-spin { animation: w95-flip 1s steps(1) infinite !important; }
+@keyframes w95-flip {
+  50% { transform: rotate(180deg); }
+}
+@keyframes w95-blink {
+  50% { opacity: 0; }
+}
+
+/* Text fields: white, sunken, 1px dark inner edge. */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, select) {
+  background: #fff;
+  color: #000;
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px var(--shade), inset -1px -1px #dfdfdf;
+}
+/* A field that sits inside a sunken wrapper supplies no bevel of its own. */
+input.w95-bare {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+input::placeholder, textarea::placeholder { color: #505050; opacity: 1; }
+select { appearance: none; padding-right: 22px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M4 6h8l-4 5z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 2px center; }
+input[type="checkbox"], input[type="radio"] {
+  appearance: none;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  background-color: #fff;
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px var(--shade);
+  vertical-align: middle;
+}
+input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 4h2v1h1v1h1V5h1V4h1V3h1V1h1v2H8v1H7v1H6v1H5v1H4v1H3V7H2V6H1V5H0z' transform='translate(0 0)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+input[type="radio"] { border-radius: 50% !important; }
+input[type="radio"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Crect x='1' width='3' height='5'/%3E%3Crect y='1' width='5' height='3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+input[type="checkbox"]:disabled, input[type="radio"]:disabled { background-color: var(--silver); }
+
+/* Scrollbars: grey track, bevelled thumb and arrow buttons (Chromium/WebKit); Firefox gets the colours only. */
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: var(--checker); }
+::-webkit-scrollbar-thumb {
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf;
+}
+::-webkit-scrollbar-corner { background: var(--silver); }
+::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--silver);
+  background-repeat: no-repeat;
+  background-position: center;
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf;
+}
+::-webkit-scrollbar-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M4 8l4-4 4 4z' transform='translate(-1 0)'/%3E%3C/svg%3E"); }
+::-webkit-scrollbar-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M4 5l4 4 4-4z' transform='translate(-1 0)'/%3E%3C/svg%3E"); }
+::-webkit-scrollbar-button:horizontal:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M9 4v8l-4-4z' transform='translate(-1 0)'/%3E%3C/svg%3E"); }
+::-webkit-scrollbar-button:horizontal:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M5 4v8l4-4z' transform='translate(-1 0)'/%3E%3C/svg%3E"); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-color: var(--silver) #dfdfdf; }
+}
+
+/* Motion is decorative; honour the user's preference. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel, .panel-raised { border-color: CanvasText; }
+}
+
+/* Title bars keep white text whatever the heading colour is. */
+.w95-title, .w95-title * { color: #fff; }
+
+/* Approved FRISQ modern-retro layouts. Existing brand tokens and native controls remain. */
+.w95-appwin > .w95-win { box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf; }
+.w95-appwin .w95-toolbar { gap: 4px; padding: 6px 8px; }
+.w95-appwin .w95-tool { flex-direction: row; gap: 8px; min-height: 44px; min-width: 0; padding: 6px 12px; }
+.w95-appwin .w95-client { padding: clamp(12px, 1.4vw, 24px); }
+.w95-appwin .w95-client .w95-win { box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf; }
+.frisq-heading { font-size: clamp(1.9rem, 3.1vw, 3rem); font-weight: 750; line-height: 1.12; letter-spacing: -.025em; color: var(--navy); }
+.frisq-dashboard-grid { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+.frisq-dashboard-main,.frisq-dashboard-aside,.frisq-audit-column { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.frisq-intro { padding: 6px 0 10px; }
+.frisq-intro p { margin-top: 10px; line-height: 1.5; }
+.frisq-action-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.frisq-action { display: grid; grid-template-columns: 48px minmax(0,1fr) 20px; align-items: center; gap: 14px; padding: 18px; min-height: 120px; border: 2px solid; border-color: var(--hi) var(--shade) var(--shade) var(--hi); background: var(--silver); color: var(--ink); text-decoration: none; box-shadow: inset -1px -1px var(--lo); }
+.frisq-action:hover { outline: 1px solid var(--navy); outline-offset: -3px; }
+.frisq-action:active { border-color: var(--shade) var(--hi) var(--hi) var(--shade); transform: translateY(1px); }
+.frisq-action strong { color: var(--navy); font-size: 1.05rem; line-height: 1.3; display: block; }
+.frisq-action-description { display: block; font-size: .875rem; line-height: 1.45; margin-top: 6px; }
+.frisq-action-icon { display: grid; place-items: center; width: 48px; height: 48px; }
+.frisq-engine-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 12px 8px; }
+.frisq-engine-grid a { display: grid; gap: 4px; min-width: 0; padding: 4px 8px; border-inline-end: 1px solid var(--shade); color: var(--ink); text-decoration: none; font-size: .8rem; overflow-wrap: anywhere; }
+.frisq-engine-grid a:last-child { border-inline-end: 0; }
+.frisq-engine-grid a:hover { background: var(--color-raised); }
+.frisq-status-dot { display: inline-block; height: 8px; width: 8px; margin-right: 5px; background: currentColor; border-radius: 50% !important; }
+.frisq-engine-note { font-size: .8rem; padding: 0 12px 10px !important; }
+.frisq-status-body { padding: 14px; display: grid; gap: 8px; font-size: .875rem; }
+.frisq-job { display: grid; gap: 3px; padding: 9px 12px; text-decoration: none; color: var(--ink); overflow-wrap: anywhere; }
+.frisq-job span { font-size: .8rem; }
+.frisq-dashboard-aside .panel > .p-4 { padding: 12px; }
+.frisq-dashboard-aside .panel > .text-center { padding: 16px 12px; gap: 8px; }
+.frisq-dashboard-aside .panel li a { padding: 8px 12px; }
+.frisq-local > header h1 { color: var(--navy); line-height: 1.15; }
+.frisq-local > header p { font-size: .875rem; line-height: 1.4; }
+.frisq-local > .w95-tabpanel { padding: 10px; }
+.frisq-audit-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 14px; }
+.frisq-audit-column { gap: 12px; }
+.frisq-panel-body,.frisq-target-fields { display: grid; gap: 8px; padding: 12px; }
+.frisq-target-fields { gap: 12px; }
+.frisq-target-fields label,.frisq-panel-body label { font-size: .875rem; line-height: 1.4; }
+.frisq-target-fields input:not([type=checkbox]),.frisq-target-fields select,.frisq-panel-body select { display: block; min-height: 36px; margin-top: 4px; padding: 6px 9px; }
+.frisq-path-row { display: flex; align-items: flex-end; gap: 8px; }
+.frisq-path-row label { flex: 1; min-width: 0; }
+.frisq-path-row button { flex: none; min-height: 36px; }
+.frisq-check-row { display: grid; grid-template-columns: 18px minmax(0,1fr) minmax(0,1.05fr); align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--shade); }
+.frisq-check-row input { margin: 0; }
+.frisq-check-description { font-weight: 400; color: var(--color-dim); font-size: .8rem; overflow-wrap: anywhere; }
+.frisq-safety-row { display: flex; align-items: flex-start; gap: 8px; }
+.frisq-safety-row input { flex: none; margin-top: 2px; }
+.frisq-panel-body details summary { cursor: pointer; padding: 4px 0; }
+.frisq-panel-body textarea { margin-top: 6px; }
+.frisq-panel-body .w95-btn { min-height: 34px; padding-block: 5px; }
+.frisq-panel-body .w95-btn.is-primary { min-height: 42px; }
+.frisq-action:focus-visible,.frisq-engine-grid a:focus-visible,.frisq-job:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media (max-width: 1050px) { .frisq-dashboard-grid { grid-template-columns: minmax(0,1fr); } .frisq-dashboard-aside { grid-template-columns: repeat(2,minmax(0,1fr)); } .frisq-engine-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; } }
+@media (max-width: 850px) { .frisq-audit-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 600px) { .frisq-dashboard-aside,.frisq-action-grid { grid-template-columns: minmax(0,1fr); } .frisq-action { min-height: 88px; padding: 12px; } .frisq-engine-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .frisq-check-row { grid-template-columns: 18px minmax(0,1fr); } .frisq-check-description { grid-column: 2; } .frisq-path-row { flex-wrap: wrap; } .frisq-path-row label { flex-basis: 100%; } .frisq-panel-body .w95-btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .frisq-action:active { transform: none; } }

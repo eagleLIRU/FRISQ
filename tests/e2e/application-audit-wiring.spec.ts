@@ -1,0 +1,103 @@
+import { expect, test } from '@playwright/test';
+
+test('online URL correction, target switching and audit controls send consistent requests', async ({page}) => {
+  const requests: Array<{path:string; body:Record<string,unknown>}> = [];
+  let saved: Record<string,unknown> | undefined;
+  const id='a'.repeat(32);
+  await page.route('**/api/local/**', async route => {
+    const path=new URL(route.request().url()).pathname;
+    const method=route.request().method();
+    if(path.endsWith('/status')) return route.fulfill({json:{local:true,version:'fixture'}});
+    if(path.endsWith('/jobs')&&method==='GET') return route.fulfill({json:{jobs:[]}});
+    if(path.endsWith('/projects')&&method==='GET') return route.fulfill({json:{projects:saved?[{id:`saved:${id}`,label:'Fixture',kind:'runtime'}]:[]}});
+    if(path.endsWith(`/projects/${id}`)&&method==='GET') return route.fulfill({json:saved});
+    if(path.endsWith('/browse-folder')) return route.fulfill({json:{path:'C:\\Projects\\fixture'}});
+    if(path.endsWith('/tools')) return route.fulfill({json:{tools:[{tool:'playwright',available:true}]}});
+    if(method==='POST') {
+      const body=route.request().postDataJSON() as Record<string,unknown>;
+      requests.push({path,body});
+      if(path.endsWith('/intelligence/preview')) return route.fulfill({json:{knowledge:{objective:'Functional testing',routes:[],features:[],levels:{},limitations:[]},test_plan:[],verification_status:'UNVERIFIED'}});
+      if(path.endsWith('/projects')) {
+        saved={kind:body.kind,target:body.target,label:body.label,tools:body.tools,config:{...(body.advanced as Record<string,unknown>),origin:body.origin,environment:body.environment}};
+        return route.fulfill({json:{id:`saved:${id}`,label:body.label}});
+      }
+      if(path.endsWith('/jobs')) return route.fulfill({status:400,json:{error:{message:'Fixture: request reached Start Audit API.'}}});
+    }
+    return route.fulfill({status:404,json:{error:{message:'Unexpected fixture request'}}});
+  });
+  await page.goto('/local?kind=online');
+  await expect(page.getByText('Local service connected')).toBeVisible();
+  const permission=page.getByRole('checkbox',{name:/I own this target/});
+  const start=page.getByRole('button',{name:/Start audit/});
+  await page.getByLabel('Project label').fill('Fixture');
+  const url=page.getByLabel('Application URL',{exact:true});
+  await url.fill('https//example.com');
+  await url.press('Tab');
+  await expect(url).toHaveValue('https://example.com');
+  await expect(page.getByText('URL format corrected.',{exact:false})).toBeVisible();
+  await page.getByLabel('Audit objective',{exact:true}).selectOption('Functional testing');
+  await page.getByLabel('Additional instructions (optional)').fill('Review login.');
+  await expect(start).toBeDisabled();
+  await permission.check();
+  await page.getByRole('button',{name:'Preview test plan'}).click();
+  await expect(page.getByText('Discovery preview — not a verified audit')).toBeVisible();
+  expect(requests.at(-1)?.body).toMatchObject({kind:'runtime',target:'https://example.com',origin:'https://example.com',environment:'production',authorized:true,tools:[],advanced:{target_mode:'online',public_discovery_enabled:true,audit_objective:'Functional testing',audit_instructions:'Review login.'}});
+  await page.getByRole('button',{name:'Save project'}).click();
+  await expect(page.getByText('Project configuration saved locally.',{exact:false})).toBeVisible();
+  expect(requests.at(-1)?.body).toMatchObject({target:'https://example.com',advanced:{target_mode:'online'}});
+  await page.getByRole('tab',{name:'Projects'}).click();
+  await page.getByRole('button',{name:'Edit configuration'}).click();
+  await expect(page.getByLabel('Target type')).toHaveValue('online');
+  await expect(url).toHaveValue('https://example.com');
+  await expect(permission).not.toBeChecked();
+  await permission.check();
+  await start.click();
+  await expect(page.getByRole('alert').filter({hasText:'Fixture: request reached Start Audit API.'})).toBeVisible();
+  expect(requests.at(-1)?.path).toMatch(/\/jobs$/);
+  expect(requests.at(-1)?.body).toMatchObject({kind:'runtime',target:'https://example.com',origin:'https://example.com',environment:'production',advanced:{target_mode:'online',public_discovery_enabled:true,allow_journey_mutations:false}});
+
+  await page.getByLabel('Environment',{exact:true}).selectOption('staging');
+  await expect(permission).not.toBeChecked();
+  await page.getByText('Included checks',{exact:true}).first().click();
+  await expect(page.getByRole('checkbox',{name:/Playwright — user journeys/})).toBeChecked();
+  await page.getByRole('button',{name:'Clear',exact:true}).click();
+  await expect(page.getByRole('checkbox',{name:/Playwright — user journeys/})).not.toBeChecked();
+  await page.getByRole('button',{name:'All applicable'}).click();
+  await expect(page.getByRole('checkbox',{name:/Playwright — user journeys/})).toBeChecked();
+  await page.getByText('Advanced configuration — safety, runtime and test accounts',{exact:true}).click();
+  const isolation=page.getByRole('checkbox',{name:/isolated disposable/});
+  const egress=page.getByRole('checkbox',{name:/restricted outbound/});
+  const writes=page.getByRole('checkbox',{name:/Allow configured interactive/});
+  await expect(writes).toBeDisabled();
+  await isolation.check(); await egress.check(); await writes.check();
+  await isolation.uncheck();
+  await expect(writes).not.toBeChecked(); await expect(writes).toBeDisabled();
+  await isolation.check();
+  await page.getByRole('checkbox',{name:/Show Playwright journey browser/}).check();
+  await permission.check(); await start.click();
+  await expect(page.getByRole('alert').filter({hasText:'Fixture: request reached Start Audit API.'})).toBeVisible();
+  expect(requests.at(-1)?.body).toMatchObject({environment:'staging',tools:['zap','playwright','playwright-journeys'],advanced:{target_mode:'online',runtime_isolated:true,egress_restricted:true,visible_browser:true,public_discovery_enabled:false,allow_journey_mutations:false}});
+
+  const count=requests.length;
+  await url.fill('https://example.com/login'); await permission.check(); await start.click();
+  await expect(page.getByRole('alert').filter({hasText:'Online application URL:'})).toBeVisible();
+  expect(requests).toHaveLength(count);
+  await page.getByLabel('Target type').selectOption('folder');
+  await expect(page.getByLabel('Absolute project folder')).toBeVisible();
+  await expect(permission).not.toBeChecked();
+  await page.getByRole('button',{name:/Browse folder/}).click();
+  await expect(page.getByLabel('Absolute project folder')).toHaveValue('C:\\Projects\\fixture');
+  await permission.check(); await start.click();
+  await expect(page.getByRole('alert').filter({hasText:'Fixture: request reached Start Audit API.'})).toBeVisible();
+  expect(requests.at(-1)?.body).toMatchObject({kind:'folder',target:'C:\\Projects\\fixture',origin:'',environment:'local',advanced:{target_mode:'folder',public_discovery_enabled:false}});
+  await page.getByLabel('Target type').selectOption('runtime');
+  await page.getByLabel('Running application URL',{exact:true}).fill('http://127.0.0.1:3000');
+  await page.getByLabel('Source folder (optional)').fill('C:\\Projects\\fixture');
+  await permission.check(); await start.click();
+  await expect(page.getByRole('alert').filter({hasText:'Fixture: request reached Start Audit API.'})).toBeVisible();
+  expect(requests.at(-1)?.body).toMatchObject({kind:'folder',target:'C:\\Projects\\fixture',origin:'http://127.0.0.1:3000',environment:'local',advanced:{target_mode:'runtime',public_discovery_enabled:false}});
+  await page.getByRole('tab',{name:'Tools & help'}).click();
+  await expect(page.getByText('Playwright',{exact:false}).first()).toBeVisible();
+  await page.getByRole('button',{name:'Check tools again'}).click();
+  await expect(page.getByText('Located',{exact:true})).toBeVisible();
+});

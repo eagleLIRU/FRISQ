@@ -1,0 +1,713 @@
+/*
+ * FRISQ's shared Windows 95 components: desktop, windows, title bars, menus, toolbars, buttons, taskbar and the Blog.
+ * Colour variables live on :root (index.css). Title bars are solid navy, as on the real thing: no gradients.
+ */
+.w95 {
+  min-height: 100dvh;
+  padding: 14px 1.5vw 60px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.w95 *,
+.w95 *::before,
+.w95 *::after {
+  box-sizing: border-box;
+}
+.w95 h1,
+.w95 h2,
+.w95 h3,
+.w95 p,
+.w95 ul {
+  margin: 0;
+  padding: 0;
+}
+.w95 ul {
+  list-style: none;
+}
+.w95 button,
+.w95 input {
+  font: inherit;
+  color: inherit;
+}
+.w95 a {
+  color: inherit;
+}
+.w95 :focus-visible {
+  outline: 2px dotted var(--ink);
+  outline-offset: -5px;
+}
+.w95-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.w95-skip {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--hi);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.w95-skip:focus {
+  top: 8px;
+}
+.w95-pixel {
+  display: block;
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* ───────── bevels ───────── */
+.w95-raised {
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf;
+}
+.w95-sunk {
+  background: var(--hi);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px var(--shade), inset -1px -1px #dfdfdf;
+}
+.w95-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 16px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.w95-btn:active:not(:disabled),
+.w95-btn[aria-pressed="true"],
+.w95-btn[aria-expanded="true"],
+.w95-btn.is-active {
+  border-color: var(--shade) var(--hi) var(--hi) var(--shade);
+  box-shadow: inset 1px 1px var(--lo);
+}
+.w95-btn:disabled {
+  color: #606060;
+  text-shadow: 1px 1px var(--hi);
+}
+/* The default button (primary action) gets the extra black frame, like a real dialog's OK button. */
+.w95-btn.is-primary {
+  font-weight: 700;
+  outline: 1px solid #000;
+  outline-offset: 0;
+}
+.w95-btn.is-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.w95-btn.is-ghost:hover:not(:disabled) {
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+}
+.w95-btn.is-danger {
+  color: var(--color-bad);
+}
+
+/* ───────── desktop ───────── */
+.w95-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: none;
+  margin: 0 auto;
+  align-items: start;
+}
+.w95-icons {
+  display: none;
+}
+.w95-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 1px 1px #000;
+}
+.w95-icon span {
+  padding: 1px 3px;
+}
+.w95-icon:hover span,
+.w95-icon:focus-visible span {
+  background: var(--navy);
+  outline: 1px dotted #fff;
+  text-shadow: none;
+}
+.w95-icon:focus-visible {
+  outline: none;
+}
+.w95-lost {
+  display: grid;
+  place-items: center;
+  min-height: 40dvh;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  text-shadow: 1px 1px #000;
+}
+
+/* ───────── windows ───────── */
+.w95-win {
+  min-width: 0;
+  padding: 3px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), inset 1px 1px #dfdfdf, 0 0 0 1px #000, 8px 10px 22px rgba(0, 0, 0, 0.55);
+}
+.w95-win.is-max {
+  position: fixed;
+  inset: 0 0 40px 0;
+  z-index: 50;
+  overflow: auto;
+  box-shadow: none;
+}
+.w95-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 2px 3px 2px 5px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+.w95-title-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.w95-title.is-small {
+  min-height: 22px;
+}
+.w95-ctl {
+  display: flex;
+  gap: 2px;
+}
+.w95-ctl > * {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo);
+  color: var(--ink);
+  font: 700 13px/1 var(--ui);
+}
+.w95-ctl button {
+  cursor: pointer;
+}
+.w95-ctl button:active {
+  border-color: var(--shade) var(--hi) var(--hi) var(--shade);
+}
+
+/* menu bar */
+.w95-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+.w95-menu {
+  position: relative;
+}
+.w95-menu-btn {
+  padding: 3px 10px;
+  background: transparent;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.w95-menu-btn:hover,
+.w95-menu-btn[aria-expanded="true"] {
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+}
+.w95-menu-btn[aria-expanded="true"] {
+  border-color: var(--shade) var(--hi) var(--hi) var(--shade);
+}
+.w95-menu-list,
+.w95-start-list {
+  position: absolute;
+  z-index: 40;
+  min-width: 190px;
+  padding: 2px;
+}
+.w95-menu-list {
+  left: 0;
+  top: 100%;
+}
+.w95-menu-list a,
+.w95-menu-list button,
+.w95-start-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 22px 6px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.w95-menu-list a:hover,
+.w95-menu-list button:hover,
+.w95-start-list a:hover,
+.w95-menu-list a:focus-visible,
+.w95-menu-list button:focus-visible,
+.w95-start-list a:focus-visible {
+  background: var(--navy);
+  color: #fff;
+  outline: none;
+}
+
+/* toolbar */
+.w95-toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 4px;
+  overflow-x: auto;
+  border-top: 1px solid var(--lo);
+  border-bottom: 1px solid var(--hi);
+}
+.w95-tool {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 78px;
+  min-height: 72px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.w95-tool:hover {
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+}
+.w95-tool.is-active {
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  background: #d4d4d4;
+}
+.w95-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 0 14px;
+  font: 700 33px/1 var(--font-pixel);
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+.w95-brand b {
+  color: var(--frisk-blue);
+}
+
+/* body */
+.w95-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 3px 3px;
+}
+.w95-main,
+.w95-side {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  align-content: start;
+}
+
+/* hero */
+.w95-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: var(--paper);
+}
+.w95-hero-art {
+  display: none;
+}
+.w95-h1 {
+  font: 700 clamp(19px, 5.6vw, 34px) / 1.2 var(--type);
+  overflow-wrap: anywhere;
+}
+.w95-prompt {
+  color: var(--frisk-blue);
+}
+.w95-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.1em;
+  vertical-align: -0.12em;
+  background: var(--frisk-blue);
+  animation: w95-blink 1.06s steps(1) infinite;
+}
+@keyframes w95-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.w95-lede {
+  margin-top: 10px;
+  min-height: 3.4em;
+  font: 18px/1.6 var(--type);
+  max-width: 62ch;
+}
+.w95-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 10px;
+  font: 700 16px/1.4 var(--type);
+}
+.w95-flow span:nth-child(1) { color: #6a1b9a; }
+.w95-flow span:nth-child(2) { color: #0b3fc0; }
+.w95-flow span:nth-child(3) { color: #8e1a6f; }
+.w95-flow span:nth-child(4) { color: #b00000; }
+.w95-flow span:nth-child(5) { color: #9a4400; }
+.w95-flow span:nth-child(6) { color: #0a6a0a; }
+.w95-flow i {
+  font-style: normal;
+  color: var(--ink);
+}
+
+/* category tabs */
+.w95-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.w95-tab {
+  min-height: 34px;
+  padding-inline: 12px;
+}
+
+/* cards */
+.w95-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.w95-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.w95-card-body {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  flex: 1;
+  padding: 16px;
+  background: var(--paper);
+}
+.w95-thumb {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+}
+.w95-card h2 {
+  font: 700 20px/1.25 var(--type);
+  overflow-wrap: anywhere;
+}
+.w95-card p {
+  margin-top: 8px;
+  font: 15px/1.6 var(--ui);
+}
+.w95-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 16px 12px;
+  background: var(--paper);
+  font-size: 14px;
+}
+.w95-read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: #0000c8;
+  text-decoration: underline;
+}
+.w95-read::before {
+  content: "\2192";
+  margin-right: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.w95-empty {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 18px;
+  background: var(--paper);
+}
+
+/* article */
+.w95-article {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+}
+.w95-article h1 {
+  font: 700 clamp(22px, 3.4vw, 32px) / 1.2 var(--type);
+  overflow-wrap: anywhere;
+}
+.w95-meta {
+  font: 15px/1.55 var(--type);
+  color: var(--shade);
+}
+.w95-article h2 {
+  margin-top: 8px;
+  font: 700 21px/1.35 var(--type);
+}
+.w95-article p {
+  max-width: 68ch;
+  font: 17px/1.75 var(--ui);
+}
+
+/* sidebar */
+.w95-pane {
+  padding: 14px;
+  background: var(--paper);
+}
+.w95-field {
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.w95-field::placeholder {
+  color: #5a5a5a;
+}
+.w95-search {
+  display: grid;
+  gap: 8px;
+}
+.w95-search .w95-btn {
+  justify-self: end;
+}
+.w95-cats {
+  background: var(--hi);
+  padding: 2px;
+}
+.w95-cat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 8px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.w95-cat span:nth-child(2) {
+  flex: 1;
+}
+.w95-cat:hover {
+  background: #dcdcf0;
+}
+.w95-cat[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+}
+.w95-recent a {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 6px 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.w95-recent a:hover b {
+  text-decoration: underline;
+}
+.w95-recent li + li {
+  border-top: 1px solid var(--lo);
+}
+.w95-recent b {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+}
+.w95-recent small {
+  font-size: 14px;
+  color: var(--shade);
+}
+.w95-recent .w95-thumb {
+  width: 46px;
+  height: 46px;
+}
+.w95-news {
+  display: grid;
+  gap: 8px;
+}
+.w95-news-row {
+  display: flex;
+  gap: 6px;
+}
+.w95-news-row .w95-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* taskbar */
+.w95-taskbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 3px 4px;
+  background: var(--silver);
+  border-top: 2px solid var(--hi);
+  box-shadow: inset 0 1px #dfdfdf;
+}
+.w95-start {
+  font-weight: 700;
+  font-size: 14px;
+  padding-inline: 8px;
+}
+.w95-start-wrap {
+  position: relative;
+}
+.w95-start-list {
+  left: 0;
+  bottom: calc(100% + 5px);
+  min-width: 240px;
+  padding: 3px 3px 3px 34px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--hi) var(--shade) var(--shade) var(--hi);
+  box-shadow: inset -1px -1px var(--lo), 4px 4px 0 rgba(0, 0, 0, 0.28);
+}
+.w95-start-list::before {
+  content: "FRISQ 95";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 28px;
+  padding: 8px 0;
+  background: var(--navy);
+  color: #fff;
+  font: 700 22px/28px var(--font-pixel);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  text-align: left;
+}
+.w95-task {
+  flex: 0 1 190px;
+  min-width: 0;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.w95-task span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w95-tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  min-height: 30px;
+  padding: 2px 10px;
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+
+/* ───────── responsive ───────── */
+@media (min-width: 560px) {
+  .w95-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .w95-hero { grid-template-columns: 120px minmax(0, 1fr); padding: 20px; }
+  .w95-hero-art { display: block; }
+}
+@media (min-width: 720px) {
+  .w95-brand { display: flex; }
+}
+@media (min-width: 860px) {
+  .w95-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .w95-desk { grid-template-columns: 112px minmax(0, 1fr); }
+  .w95-icons { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 16px; }
+}
+@media (min-width: 1100px) {
+  .w95-body { grid-template-columns: minmax(0, 1fr) 290px; }
+  .w95-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1440px) {
+  .w95-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  .w95 { padding: 0 0 48px; }
+  .w95-win { border-width: 0 0 2px; box-shadow: none; }
+  .w95-card-body { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  .w95-card .w95-thumb { width: 56px; height: 56px; }
+  .w95-card .w95-thumb svg { width: 40px; height: 40px; }
+  .w95-task:not(.is-current) { display: none; }
+}
+@media (pointer: coarse) {
+  .w95-btn, .w95-tab, .w95-cat, .w95-menu-btn, .w95-read { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w95-caret { animation: none; }
+}
+
+/* Dark-desktop polish: desktop icons sit above the window's shadow; taskbar and status text never wrap. */
+.w95-icons {
+  position: relative;
+  z-index: 2;
+}
+.w95-tray,
+.w95-tray time,
+.w95-cell {
+  white-space: nowrap;
+}
+.w95-statusbar {
+  flex-wrap: wrap;
+}

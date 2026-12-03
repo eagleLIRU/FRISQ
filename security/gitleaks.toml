@@ -1,0 +1,9 @@
+title = "FRISQ explicit default Gitleaks configuration"
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated, dependency, cache, report, and version-control directories"
+paths = [
+  '''(^|[\\/])(?:\.git|\.next(?:-[^\\/]+)?|node_modules|\.venv|venv|dist|build|coverage|\.cache|\.turbo|out|target|vendor|Reports|__pycache__|\.pytest_cache|\.mypy_cache|\.ruff_cache)(?:[\\/]|$)'''
+]

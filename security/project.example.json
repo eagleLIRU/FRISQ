@@ -1,0 +1,24 @@
+{
+  "authorized": false,
+  "repo": "C:\\PATH\\TO\\AUTHORIZED\\PROJECT",
+  "environment": "local",
+  "origin": "",
+  "checks": [],
+  "allow_zap_spider": false,
+  "zap_profile": "passive",
+  "allow_zap_active": false,
+  "runtime_isolated": false,
+  "egress_restricted": false,
+  "supported_versions": {},
+  "trivy_max_db_age_hours": null,
+  "deployment_commit": null,
+  "required_semgrep_paths": [],
+  "required_trivy_targets": [],
+  "finding_policies": [],
+  "manual_evidence": [],
+  "policy": {
+    "authorized_by": "",
+    "requirements": [],
+    "exceptions": []
+  }
+}

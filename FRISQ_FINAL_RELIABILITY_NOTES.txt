@@ -1,0 +1,30 @@
+FRISQ — RELIABILITY UPDATE / 29 November 2026
+
+INSTALLATION
+1. Close FRISQ and any active test runner. Allow an active scan to finish or cancel it safely.
+2. Extract this ZIP into the existing Desktop\FRISQ\FRISQ_Final directory. Replace matching files.
+3. Run 2-START.bat for normal use, or run the V3 tester from PowerShell:
+   & "$HOME\OneDrive\Desktop\Python Audits & Automations\Kizazi\.venv\Scripts\python.exe" .\frisq_e2e_v3.py --website https://pattio.butlerandai.site --timeout 1800
+   Close the normal FRISQ window first; V3 starts its own isolated local instance.
+4. Existing scanner programs, dependencies, credentials, saved projects and data are not included or replaced. No new subscriptions or dependency installs are required by this patch.
+
+CHANGES
+- Backend emits two-second wrapper heartbeats, actual process launch/exit events, and whitelisted Trivy phase messages where the scanner emits them. No raw scanner stderr or secrets are stored. No invented completion percentages. Findings are shown when evidence is available, not before scanner results exist.
+- Live Soft Panel shows elapsed time, planned check counts, last backend event, motion indicator and separately mapped Git/directory scanner states. No recent event does not prove the scanner is stalled.
+- Atomic checkpoint/report writes retry transient Windows sharing violations. Exact cause of the earlier cancellation failure was not captured; the retry addresses one plausible Windows cause. Cancellation now preserves completed evidence and uses conservative release decisions. If cancellation finalization itself fails, the report explicitly identifies the incomplete finalization.
+- Trivy partial results explain zero targets, missing required targets and unknown/stale database freshness. No arbitrary production freshness policy is imposed.
+- ZAP now distinguishes missing launchers, targets, local/staging permission and explicit bounded spider approval.
+- Browser discovery reuses a located Playwright-capable Python interpreter on eligible local/staging audits, checks visible text rather than hidden DOM text, records missed assertions, and checks redirect scope. Business correctness and complete security assurance are not inferred from discovery.
+- V3 uses a synthetic Git repository, a dependency manifest (no package installation), configured local HTTP/browser fixtures and read-only journeys, explicit owner assertions and bounded passive ZAP permission. It uses an existing Trivy cache when found; a normal scanner DB refresh may still occur. A 24-hour Trivy database freshness threshold is used ONLY for this synthetic test, not your real projects. The local browser request scope is restricted; OS-level egress isolation is not independently certified. Public website scans are separate; application runtime tests target only the disposable loopback fixture.
+- V3 checks actual assertion results, prints backend activity, tests cancellation report and release decision, and separates ART generation/edit/download from clipboard validation. Clipboard checks normalize Windows line endings and report mismatches without exposing clipboard text. The actual cause of the earlier clipboard mismatch remains unconfirmed.
+
+VERIFICATION IN BUILD ENVIRONMENT
+- Existing and new security Python regression tests: 143 run, 142 passed, 1 skipped (opt-in browser fixture).
+- Real HTTP local service tests in that suite passed, including existing scan/report/verification tests.
+- New focused tests cover atomic-write retry, cancellation/checkpoint preservation, cancellation finalization fallback, real subprocess launch/exit and heartbeat, Trivy log redaction, partial scan reasons, and ZAP missing prerequisites.
+- Python compilation and TS/TSX syntax transpilation checks passed.
+- Opt-in real Chromium browser test was attempted but localhost navigation was blocked with ERR_BLOCKED_BY_ADMINISTRATOR in the build environment. Not verified here.
+- Full frontend type check/build and Windows browser regression not run here (project dependencies and installed Windows scanners not present). Real Gitleaks, Semgrep, Trivy and ZAP executions still require local verification. ART clipboard and actual Playwright integration must also be confirmed in V3.
+- Native OS folder chooser, authenticated external integrations and complete business logic remain unverified; no safety conditions are relaxed.
+
+STATUS: PATCH IMPLEMENTED; PARTIALLY VERIFIED. Do not claim complete release verification until the local regression evidence supports it.

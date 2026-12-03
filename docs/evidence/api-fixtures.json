@@ -1,0 +1,107 @@
+{
+  "scope": "synthetic localhost and temporary repository only",
+  "records": [
+    {
+      "test": "api-secure",
+      "result": "PASS",
+      "expected": "PASS",
+      "observed": "PASS",
+      "checks": [
+        {
+          "id": "owner",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "actor",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "negative",
+          "outcome": "SATISFIED",
+          "status": 403
+        }
+      ],
+      "redacted": true,
+      "playwright_version": "1.57.0"
+    },
+    {
+      "test": "api-disclosure",
+      "result": "PASS",
+      "expected": "BLOCK",
+      "observed": "BLOCK",
+      "checks": [
+        {
+          "id": "owner",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "actor",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "negative",
+          "outcome": "VIOLATED",
+          "status": 200
+        }
+      ],
+      "redacted": true,
+      "playwright_version": "1.57.0"
+    },
+    {
+      "test": "api-error",
+      "result": "PASS",
+      "expected": "REQUIRES_VERIFICATION",
+      "observed": "REQUIRES_VERIFICATION",
+      "checks": [
+        {
+          "id": "owner",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "actor",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "negative",
+          "outcome": "INCONCLUSIVE",
+          "status": 500
+        }
+      ],
+      "redacted": true,
+      "playwright_version": "1.57.0"
+    },
+    {
+      "test": "api-login",
+      "result": "PASS",
+      "expected": "REQUIRES_VERIFICATION",
+      "observed": "REQUIRES_VERIFICATION",
+      "checks": [
+        {
+          "id": "owner",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "actor",
+          "outcome": "SATISFIED",
+          "status": 200
+        },
+        {
+          "id": "negative",
+          "outcome": "INCONCLUSIVE",
+          "status": 200
+        }
+      ],
+      "redacted": true,
+      "playwright_version": "1.57.0"
+    }
+  ],
+  "all_scanners_requested": false,
+  "all_records_passed": true
+}

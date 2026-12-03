@@ -1,0 +1,9 @@
+FRISQ — Reconciliation patch only
+Target: C:\Security\FRISQ-Final
+Base: FRISQ_Current_UI_and_Source.zip
+
+Restores the 23 manifest-listed files from the earlier unified application update and wiring fix. No new monitoring, recovery, multi-objective or redesign features are included. Existing unrelated files are untouched.
+
+Close all FRISQ servers, extract outside the installation, and run APPLY-UPDATE.bat. The installer verifies hashes, backs up changed files, runs Python and frontend checks including focused browser tests, and rolls back source changes on failure. It refuses unexpected file versions. Keep the log if it fails.
+
+Development verification: baseline Python 108 passed; reconciled Python 135 passed and 1 skipped; original scanner 17 passed. Simulated installer success, exact changed-file comparison, forced rollback and unknown-file rejection passed. Full frontend/browser and Windows execution are not verified here. No live targets tested.
