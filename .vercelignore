@@ -1,9 +1,9 @@
 # Not deployed: local scanner bridge, Python tooling, evidence and generated files.
-security/
-files/
+/security/
+/files/
 docs/evidence/
-e2e-evidence/
-tests/
+/e2e-evidence/
+/tests/
 scripts/e2e-server.mjs
 *.py
 *.bat
@@ -14,4 +14,4 @@ node_modules/
 .dev.vars
 .env.local
 .env.*.local
-test-results/
+/test-results/
