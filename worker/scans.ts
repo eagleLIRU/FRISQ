@@ -22,13 +22,10 @@ export interface Caller {
 }
 
 export function engineDeps(env: Env): EngineDeps {
-  const allowOrigins = parseAllowOrigins(env);
   return {
-    // Target sites: connections are pinned to addresses checked at connect time (closes the DNS-rebinding window).
-    fetch: createPinnedFetch({ allowOrigins }),
-    // The DoH pre-check stays as a first, independent gate; its own endpoint is fixed, so plain fetch is fine there.
+    fetch: createPinnedFetch(parseAllowOrigins(env)),
     makeResolver: (budget) => createDohResolver({ fetch: (i, init) => fetch(i, init), budget }),
-    allowOrigins,
+    allowOrigins: parseAllowOrigins(env),
     now: () => Date.now(),
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   };

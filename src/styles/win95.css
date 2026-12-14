@@ -576,8 +576,7 @@
 }
 .w95-recent small {
   font-size: 14px;
-  /* Secondary text token, not the bevel --shade: keeps the date muted while meeting WCAG AA (4.5:1). */
-  color: var(--color-faint);
+  color: var(--ink);
 }
 .w95-recent .w95-thumb {
   width: 46px;

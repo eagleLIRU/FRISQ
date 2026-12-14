@@ -7,10 +7,8 @@ import { HttpError, errorResponse } from '../worker/http.js';
  * not a catch-all outside Next.js (it only matched one path segment). A rewrite keeps the original URL, so the router in
  * worker/index.ts still sees /api/scans/<id>/events and so on. Relative imports carry `.js` because the deployed
  * function runs as native ES modules ("type": "module"), where Node needs file extensions.
- * The Python security bridge is never routed here.
+ * Duration is set in vercel.json (functions). The Python security bridge is never routed here.
  */
-export const config = { maxDuration: 60 };
-
 export default {
   async fetch(request: Request): Promise<Response> {
     let env;

@@ -35,7 +35,7 @@ test('online URL correction, target switching and audit controls send consistent
   await url.press('Tab');
   await expect(url).toHaveValue('https://example.com');
   await expect(page.getByText('URL format corrected.',{exact:false})).toBeVisible();
-  await page.getByRole('group',{name:'Select one objective'}).getByRole('radio',{name:'Functional testing'}).check();
+  await page.getByRole('radio',{name:'Functional testing',exact:true}).check();
   await page.getByLabel('Additional instructions (optional)').fill('Review login.');
   await expect(start).toBeDisabled();
   await permission.check();
