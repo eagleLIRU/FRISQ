@@ -1,5 +1,5 @@
-import { isIpLiteral } from './ip';
-import { SafeFetchError, type RequestBudget, type Resolver } from './safe-fetch';
+import { isIpLiteral } from './ip.js';
+import { SafeFetchError, type RequestBudget, type Resolver } from './safe-fetch.js';
 
 const DOH_ENDPOINT = 'https://cloudflare-dns.com/dns-query';
 const TYPE_CODES = { A: 1, AAAA: 28 } as const;

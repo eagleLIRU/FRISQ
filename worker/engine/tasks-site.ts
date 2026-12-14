@@ -1,14 +1,14 @@
-import { HTTP_LIMITS, MODE_LIMITS } from '../../shared/constants';
-import { cleanText, formatBytes, plural } from '../../shared/text';
-import { isInternalUrl, validateTargetUrl } from '../security/url';
-import { assertPublicHost, SafeFetchError } from '../security/safe-fetch';
-import { fixedMs, parseCap, siteUrl, tryFetch, type StepCtx } from './context';
-import { failedDigest, makeDigest } from './digest';
-import { extractPageFacts } from './html';
-import { aiBotAccess, crawlDelayFor, parseRobots, type ParsedRobots } from './robots';
-import { parseSitemap } from './sitemap';
-import { markSeen, recordLinks, STEP_INCOMPLETE, STEP_INCOMPLETE_MESSAGE } from './tasks-crawl';
-import type { RobotsData, SitemapData, Task } from './types';
+import { HTTP_LIMITS, MODE_LIMITS } from '../../shared/constants.js';
+import { cleanText, formatBytes, plural } from '../../shared/text.js';
+import { isInternalUrl, validateTargetUrl } from '../security/url.js';
+import { assertPublicHost, SafeFetchError } from '../security/safe-fetch.js';
+import { fixedMs, parseCap, siteUrl, tryFetch, type StepCtx } from './context.js';
+import { failedDigest, makeDigest } from './digest.js';
+import { extractPageFacts } from './html.js';
+import { aiBotAccess, crawlDelayFor, parseRobots, type ParsedRobots } from './robots.js';
+import { parseSitemap } from './sitemap.js';
+import { markSeen, recordLinks, STEP_INCOMPLETE, STEP_INCOMPLETE_MESSAGE } from './tasks-crawl.js';
+import type { RobotsData, SitemapData, Task } from './types.js';
 
 export const MODE_LABEL = { quick: 'Quick Scan', deep: 'Deep Scan', ai: 'AI Visibility Scan' } as const;
 

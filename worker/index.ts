@@ -1,10 +1,10 @@
-import { SCORING_VERSION, type ScanMode } from '../shared/constants';
-import { afterSeqSchema, createScanSchema, idSchema, workspaceKeySchema } from '../shared/schemas';
-import { guard } from './db';
-import type { Env } from './env';
-import { HttpError, errorResponse, json, readJson, sha256Hex } from './http';
-import { advanceScan, cancelScan, createScan, deleteAllScans, deleteScan, getConfig, getEvents, getReport, getScan, listScans, type Caller } from './scans';
-import { compareScans } from './compare';
+import { SCORING_VERSION, type ScanMode } from '../shared/constants.js';
+import { afterSeqSchema, createScanSchema, idSchema, workspaceKeySchema } from '../shared/schemas.js';
+import { guard } from './db.js';
+import type { Env } from './env.js';
+import { HttpError, errorResponse, json, readJson, sha256Hex } from './http.js';
+import { advanceScan, cancelScan, createScan, deleteAllScans, deleteScan, getConfig, getEvents, getReport, getScan, listScans, type Caller } from './scans.js';
+import { compareScans } from './compare.js';
 
 /**
  * FRISQ API. Everything under /api/* except /api/health requires a workspace key

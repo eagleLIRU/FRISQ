@@ -1,8 +1,8 @@
-import { HTTP_LIMITS, MODE_LIMITS, STEP_LIMITS, type ModeLimits } from '../../shared/constants';
-import type { EventStage, EventStatus } from '../../shared/types';
-import { comparableUrl } from '../../shared/text';
-import { RequestBudget, SafeFetchError, safeFetch, type Resolver, type SafeFetchDeps, type SafeFetchOptions, type SafeFetchResult } from '../security/safe-fetch';
-import type { Checkpoint, EngineEvent, ProbeResult } from './types';
+import { HTTP_LIMITS, MODE_LIMITS, STEP_LIMITS, type ModeLimits } from '../../shared/constants.js';
+import type { EventStage, EventStatus } from '../../shared/types.js';
+import { comparableUrl } from '../../shared/text.js';
+import { RequestBudget, SafeFetchError, safeFetch, type Resolver, type SafeFetchDeps, type SafeFetchOptions, type SafeFetchResult } from '../security/safe-fetch.js';
+import type { Checkpoint, EngineEvent, ProbeResult } from './types.js';
 
 /** Everything the engine needs from its environment. Injected so the engine is testable and runtime-agnostic. */
 export interface EngineDeps {

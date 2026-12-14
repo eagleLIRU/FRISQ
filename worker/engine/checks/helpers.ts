@@ -1,7 +1,7 @@
-import type { ScanMode } from '../../../shared/constants';
-import { cleanText, comparableUrl, pathOf, plural } from '../../../shared/text';
-import type { CheckStatus, Severity } from '../../../shared/types';
-import type { DigestFacts, LinkCheck, PageDigest, SiteData } from '../types';
+import type { ScanMode } from '../../../shared/constants.js';
+import { cleanText, comparableUrl, pathOf, plural } from '../../../shared/text.js';
+import type { CheckStatus, Severity } from '../../../shared/types.js';
+import type { DigestFacts, LinkCheck, PageDigest, SiteData } from '../types.js';
 
 export interface Outcome {
   status: CheckStatus;

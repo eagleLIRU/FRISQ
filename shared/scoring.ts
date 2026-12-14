@@ -1,6 +1,6 @@
-import { CATEGORY_LABELS, CATEGORY_WEIGHTS, categoriesForMode, checksForMode, getCheck } from './checks';
-import { SCORING_VERSION, type ScanMode } from './constants';
-import type { CategoryScore, CheckResult, CheckStatus, Finding, Scores, Severity, StatusCounts } from './types';
+import { CATEGORY_LABELS, CATEGORY_WEIGHTS, categoriesForMode, checksForMode, getCheck } from './checks.js';
+import { SCORING_VERSION, type ScanMode } from './constants.js';
+import type { CategoryScore, CheckResult, CheckStatus, Finding, Scores, Severity, StatusCounts } from './types.js';
 
 /**
  * Deterministic, transparent scoring (version 1.0.0). See docs/SCORING.md.

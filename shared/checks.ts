@@ -1,5 +1,5 @@
-import type { ScanMode } from './constants';
-import type { Category, CheckDefinition } from './types';
+import type { ScanMode } from './constants.js';
+import type { Category, CheckDefinition } from './types.js';
 
 /**
  * The check registry. Every score FRISQ reports is computed from these definitions (scoring v1.0.0).

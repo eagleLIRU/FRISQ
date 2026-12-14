@@ -1,4 +1,4 @@
-import type { ApiErrorBody } from '../shared/api';
+import type { ApiErrorBody } from '../shared/api.js';
 
 export class HttpError extends Error {
   constructor(

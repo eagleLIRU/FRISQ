@@ -1,6 +1,6 @@
 # Deploying FRISQ to Vercel and Supabase
 
-FRISQ serves the React app from Vercel's static hosting, runs `/api/*` as a Vercel Function (`api/[...route].ts`, which
+FRISQ serves the React app from Vercel's static hosting, runs `/api/*` as one Vercel Function (`api/index.ts`, reached through the `/api/:path*` rewrite in `vercel.json`, which
 calls the same `worker/index.ts` handler as before), and stores data in the Supabase PostgreSQL database.
 The local Python security bridge is never deployed (see `.vercelignore`).
 

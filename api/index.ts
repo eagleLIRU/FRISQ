@@ -1,10 +1,13 @@
-import worker from '../worker/index';
-import { envFromProcess } from '../worker/runtime';
-import { HttpError, errorResponse } from '../worker/http';
+import worker from '../worker/index.js';
+import { envFromProcess } from '../worker/runtime.js';
+import { HttpError, errorResponse } from '../worker/http.js';
 
 /**
- * Vercel Function for every /api/* request (see vercel.json). The fetch handler in worker/index.ts is unchanged;
- * only the runtime adapter differs. The Python security bridge is never routed here.
+ * Vercel Function for every /api/* request. vercel.json rewrites /api/:path* here, because a `[...route]` file name is
+ * not a catch-all outside Next.js (it only matched one path segment). A rewrite keeps the original URL, so the router in
+ * worker/index.ts still sees /api/scans/<id>/events and so on. Relative imports carry `.js` because the deployed
+ * function runs as native ES modules ("type": "module"), where Node needs file extensions.
+ * The Python security bridge is never routed here.
  */
 export const config = { maxDuration: 60 };
 

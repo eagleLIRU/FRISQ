@@ -1,12 +1,12 @@
-import { MODE_LIMITS, STEP_LIMITS, type ScanMode } from '../../shared/constants';
-import { plural } from '../../shared/text';
-import type { EventStage, ScanReport, ScanStatus } from '../../shared/types';
-import { makeStepCtx, type EngineDeps, type StepCtx } from './context';
-import { ANALYSE_CHUNK, finalizeScan, taskAnalyse } from './finalize';
-import { countChecks } from './checks';
-import { MODE_LABEL, taskHttpRedirect, taskLlms, taskRobots, taskSitemap, taskSoft404, taskStart } from './tasks-site';
-import { STEP_INCOMPLETE, STEP_INCOMPLETE_MESSAGE, taskExtras, taskLinks, taskPages } from './tasks-crawl';
-import type { Checkpoint, EngineEvent, SiteData, Task } from './types';
+import { MODE_LIMITS, STEP_LIMITS, type ScanMode } from '../../shared/constants.js';
+import { plural } from '../../shared/text.js';
+import type { EventStage, ScanReport, ScanStatus } from '../../shared/types.js';
+import { makeStepCtx, type EngineDeps, type StepCtx } from './context.js';
+import { ANALYSE_CHUNK, finalizeScan, taskAnalyse } from './finalize.js';
+import { countChecks } from './checks/index.js';
+import { MODE_LABEL, taskHttpRedirect, taskLlms, taskRobots, taskSitemap, taskSoft404, taskStart } from './tasks-site.js';
+import { STEP_INCOMPLETE, STEP_INCOMPLETE_MESSAGE, taskExtras, taskLinks, taskPages } from './tasks-crawl.js';
+import type { Checkpoint, EngineEvent, SiteData, Task } from './types.js';
 
 export { MODE_LABEL };
 export const MAX_STEPS = 120;

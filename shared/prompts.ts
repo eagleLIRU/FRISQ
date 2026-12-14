@@ -1,6 +1,6 @@
-import { cleanText } from './text';
-import type { Category, Finding, ScanReport, Severity } from './types';
-import { CATEGORY_LABELS } from './checks';
+import { cleanText } from './text.js';
+import type { Category, Finding, ScanReport, Severity } from './types.js';
+import { CATEGORY_LABELS } from './checks.js';
 
 /**
  * AI Fix Studio prompt generation. Pure, deterministic and offline: prompts are assembled from local templates and the

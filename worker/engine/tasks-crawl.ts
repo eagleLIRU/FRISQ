@@ -1,11 +1,11 @@
-import { HTTP_LIMITS, MODE_LIMITS, STEP_LIMITS } from '../../shared/constants';
-import { cleanText, formatBytes, pathOf, plural } from '../../shared/text';
-import { isInternalUrl } from '../security/url';
-import { fixedMs, parseCap, pool, probe, tryFetch, urlKey, type StepCtx } from './context';
-import { failedDigest, internalLinkTargets, isCrawlablePath, makeDigest } from './digest';
-import { extractPageFacts, type PageFacts } from './html';
-import { evaluateRobots } from './robots';
-import type { Checkpoint, LinkCheck, ProbeResult, QueueItem } from './types';
+import { HTTP_LIMITS, MODE_LIMITS, STEP_LIMITS } from '../../shared/constants.js';
+import { cleanText, formatBytes, pathOf, plural } from '../../shared/text.js';
+import { isInternalUrl } from '../security/url.js';
+import { fixedMs, parseCap, pool, probe, tryFetch, urlKey, type StepCtx } from './context.js';
+import { failedDigest, internalLinkTargets, isCrawlablePath, makeDigest } from './digest.js';
+import { extractPageFacts, type PageFacts } from './html.js';
+import { evaluateRobots } from './robots.js';
+import type { Checkpoint, LinkCheck, ProbeResult, QueueItem } from './types.js';
 
 /** Code and wording used when a step is skipped because earlier attempts at it never finished. */
 export const STEP_INCOMPLETE = 'step_incomplete';
