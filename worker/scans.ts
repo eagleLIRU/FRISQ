@@ -1,19 +1,20 @@
-import type { AdvanceResponse, ConfigResponse, EventsResponse, ListScansResponse, NextTask, ReportResponse, ScanResponse } from '../shared/api';
-import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION, STEP_LIMITS, STORAGE_LIMITS, type ScanMode } from '../shared/constants';
-import type { ScanEvent, ScanReport, ScanStatus, ScanSummary } from '../shared/types';
-import type { EngineDeps } from './engine/context';
-import { createDohResolver } from './security/dns';
-import { buildReport } from './engine/finalize';
-import { createCheckpoint, describeNext, requestStop, runStep } from './engine/engine';
-import type { Checkpoint, EngineEvent } from './engine/types';
-import { validateTargetUrl } from './security/url';
+import type { AdvanceResponse, ConfigResponse, EventsResponse, ListScansResponse, NextTask, ReportResponse, ScanResponse } from '../shared/api.js';
+import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION, STEP_LIMITS, STORAGE_LIMITS, type ScanMode } from '../shared/constants.js';
+import type { ScanEvent, ScanReport, ScanStatus, ScanSummary } from '../shared/types.js';
+import type { EngineDeps } from './engine/context.js';
+import { createDohResolver } from './security/dns.js';
+import { createPinnedFetch } from './security/pinned-fetch.js';
+import { buildReport } from './engine/finalize.js';
+import { createCheckpoint, describeNext, requestStop, runStep } from './engine/engine.js';
+import type { Checkpoint, EngineEvent } from './engine/types.js';
+import { validateTargetUrl } from './security/url.js';
 import {
   acquireLease, applyRetention, deleteScansByIds, getEventRows, getOwnedScan, guard, insertEventStatements, isActive, listScanRows, persistStep, releaseLease, toEvent, toSummary,
   type ScanRow,
-} from './db';
-import { parseAllowOrigins, quotasFrom, type Env } from './env';
-import { HttpError } from './http';
-import { dayKey, nextResetAt, pruneOldUsage, readUsage, releaseQuota, reserveQuota, scopesFor } from './quota';
+} from './db.js';
+import { parseAllowOrigins, quotasFrom, type Env } from './env.js';
+import { HttpError } from './http.js';
+import { dayKey, nextResetAt, pruneOldUsage, readUsage, releaseQuota, reserveQuota, scopesFor } from './quota.js';
 
 export interface Caller {
   ownerHash: string;
@@ -21,10 +22,13 @@ export interface Caller {
 }
 
 export function engineDeps(env: Env): EngineDeps {
+  const allowOrigins = parseAllowOrigins(env);
   return {
-    fetch: (input, init) => fetch(input, init),
+    // Target sites: connections are pinned to addresses checked at connect time (closes the DNS-rebinding window).
+    fetch: createPinnedFetch({ allowOrigins }),
+    // The DoH pre-check stays as a first, independent gate; its own endpoint is fixed, so plain fetch is fine there.
     makeResolver: (budget) => createDohResolver({ fetch: (i, init) => fetch(i, init), budget }),
-    allowOrigins: parseAllowOrigins(env),
+    allowOrigins,
     now: () => Date.now(),
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   };

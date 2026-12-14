@@ -1,6 +1,6 @@
-import { HTTP_LIMITS } from '../../shared/constants';
-import { isIpLiteral, isPublicIp } from './ip';
-import { validateTargetUrl, type UrlErrorCode } from './url';
+import { HTTP_LIMITS } from '../../shared/constants.js';
+import { isIpLiteral, isPublicIp } from './ip.js';
+import { validateTargetUrl, type UrlErrorCode } from './url.js';
 
 export type SafeFetchErrorCode =
   | 'blocked_target'
@@ -208,6 +208,8 @@ export async function safeFetch(rawUrl: string, opts: SafeFetchOptions, deps: Sa
         });
       } catch (e) {
         if (isAbort(e) || controller.signal.aborted) throw new SafeFetchError('timeout', `Request timed out after ${timeoutMs} ms.`, hops);
+        // The connection-pinned fetch refuses a host at connect time if DNS now points somewhere private (rebinding).
+        if (e instanceof SafeFetchError) throw new SafeFetchError(e.code, e.message, hops);
         throw new SafeFetchError('network_error', e instanceof Error ? e.message : 'Network error', hops);
       }
 
