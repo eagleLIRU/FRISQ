@@ -13,7 +13,7 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["@cloudflare/workers-types/index.d.ts"]
+    "types": ["node"]
   },
-  "include": ["worker", "shared"]
+  "include": ["worker", "shared", "api"]
 }

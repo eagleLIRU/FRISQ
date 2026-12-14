@@ -47,3 +47,10 @@ id_rsa*
 credentials*.json
 service-account*.json
 *.zip
+
+# Local secrets and development database files
+.env.local
+.env.*.local
+.dev.vars
+.vercel
+.supabase/

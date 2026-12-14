@@ -2,6 +2,7 @@ import type { ScanMode } from '../shared/constants';
 import { STORAGE_LIMITS } from '../shared/constants';
 import type { ScanEvent, ScanStatus, ScanSummary } from '../shared/types';
 import { HttpError } from './http';
+import type { Db, Statement } from './sql';
 
 export interface ScanRow {
   id: string;
@@ -45,15 +46,15 @@ export interface EventRow {
 export const ACTIVE: readonly ScanStatus[] = ['queued', 'running'];
 export const isActive = (s: ScanStatus): boolean => ACTIVE.includes(s);
 
-/** Wraps D1 failures so callers get a clear, recoverable 503 instead of a crash. */
+/** Wraps database failures so callers get a clear, recoverable 503 instead of a crash. */
 export async function guard<T>(fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();
   } catch (e) {
     if (e instanceof HttpError) throw e;
     const msg = e instanceof Error ? e.message : String(e);
-    console.error('D1 error', msg.slice(0, 200));
-    throw new HttpError(503, 'storage_unavailable', 'FRISQ could not reach its database right now (it may have hit a free-tier limit). Please try again later.');
+    console.error('Database error', msg.slice(0, 200));
+    throw new HttpError(503, 'storage_unavailable', 'FRISQ could not reach its database right now (it may be temporarily unavailable). Please try again later.');
   }
 }
 
@@ -90,26 +91,26 @@ export function toEvent(row: EventRow): ScanEvent {
   return e;
 }
 
-export function getOwnedScan(db: D1Database, id: string, ownerHash: string): Promise<ScanRow | null> {
+export function getOwnedScan(db: Db, id: string, ownerHash: string): Promise<ScanRow | null> {
   return guard(() => db.prepare('SELECT * FROM scans WHERE id = ? AND owner_hash = ?').bind(id, ownerHash).first<ScanRow>());
 }
 
 const SUMMARY_COLUMNS =
   'id, owner_hash, url, host, mode, status, config_json, NULL AS checkpoint_json, NULL AS result_json, scoring_version, overall_score, baseline_scan_id, version, lease_until, cancel_requested, event_seq, progress_done, progress_total, attempts, error, created_at, updated_at, started_at, completed_at';
 
-export async function listScanRows(db: D1Database, ownerHash: string, limit: number): Promise<ScanRow[]> {
+export async function listScanRows(db: Db, ownerHash: string, limit: number): Promise<ScanRow[]> {
   const res = await guard(() => db.prepare(`SELECT ${SUMMARY_COLUMNS} FROM scans WHERE owner_hash = ? ORDER BY created_at DESC LIMIT ?`).bind(ownerHash, limit).all<ScanRow>());
   return res.results;
 }
 
-export async function getEventRows(db: D1Database, scanId: string, after: number, limit = 300): Promise<EventRow[]> {
+export async function getEventRows(db: Db, scanId: string, after: number, limit = 300): Promise<EventRow[]> {
   const res = await guard(() => db.prepare('SELECT * FROM scan_events WHERE scan_id = ? AND seq > ? ORDER BY seq ASC LIMIT ?').bind(scanId, after, limit).all<EventRow>());
   return res.results;
 }
 
 /** Inserts events in multi-row statements (8 bound params per row, 100-param limit) to save D1 queries. */
-export function insertEventStatements(db: D1Database, events: ScanEvent[]): D1PreparedStatement[] {
-  const out: D1PreparedStatement[] = [];
+export function insertEventStatements(db: Db, events: ScanEvent[]): Statement[] {
+  const out: Statement[] = [];
   const PER = 12;
   for (let i = 0; i < events.length; i += PER) {
     const chunk = events.slice(i, i + PER);
@@ -124,7 +125,7 @@ export function insertEventStatements(db: D1Database, events: ScanEvent[]): D1Pr
  * Atomically takes the scan's processing lease. Succeeds only if nobody holds a live lease AND the row is still at the
  * version the caller read (so a stale reader can never run a step on an outdated checkpoint).
  */
-export async function acquireLease(db: D1Database, id: string, version: number, now: number, leaseMs: number): Promise<boolean> {
+export async function acquireLease(db: Db, id: string, version: number, now: number, leaseMs: number): Promise<boolean> {
   const res = await guard(() =>
     db
       .prepare(
@@ -141,7 +142,7 @@ export async function acquireLease(db: D1Database, id: string, version: number, 
 }
 
 /** Releases the lease only if we still hold it (the version we got at acquisition), never someone else's. */
-export async function releaseLease(db: D1Database, id: string, heldVersion: number): Promise<void> {
+export async function releaseLease(db: Db, id: string, heldVersion: number): Promise<void> {
   await guard(() => db.prepare('UPDATE scans SET lease_until = 0 WHERE id = ? AND version = ?').bind(id, heldVersion).run());
 }
 
@@ -159,8 +160,8 @@ export interface StepPersist {
   events: ScanEvent[];
 }
 
-export async function persistStep(db: D1Database, p: StepPersist): Promise<void> {
-  const stmts = insertEventStatements(db, p.events);
+export async function persistStep(db: Db, p: StepPersist): Promise<void> {
+  const stmts: Statement[] = insertEventStatements(db, p.events);
   stmts.push(
     db
       .prepare(
@@ -175,9 +176,9 @@ export async function persistStep(db: D1Database, p: StepPersist): Promise<void>
   await guard(() => db.batch(stmts));
 }
 
-export async function deleteScansByIds(db: D1Database, ids: string[]): Promise<void> {
+export async function deleteScansByIds(db: Db, ids: string[]): Promise<void> {
   if (ids.length === 0) return;
-  const stmts: D1PreparedStatement[] = [];
+  const stmts: Statement[] = [];
   for (let i = 0; i < ids.length; i += 40) {
     const chunk = ids.slice(i, i + 40);
     const marks = chunk.map(() => '?').join(',');
@@ -188,7 +189,7 @@ export async function deleteScansByIds(db: D1Database, ids: string[]): Promise<v
 }
 
 /** Retention: expire old scans and evict the oldest beyond the per-workspace cap. Bounded work per call. */
-export async function applyRetention(db: D1Database, ownerHash: string, now: number): Promise<number> {
+export async function applyRetention(db: Db, ownerHash: string, now: number): Promise<number> {
   const cutoff = now - STORAGE_LIMITS.retentionDays * 24 * 3600 * 1000;
   const expired = await guard(() => db.prepare('SELECT id FROM scans WHERE created_at < ? LIMIT 25').bind(cutoff).all<{ id: string }>());
   // Keep room for the scan about to be created and for scans still running; evict the oldest finished ones beyond that.

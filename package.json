@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "WebDoc \u2014 Scan. Diagnose. Fix. Website intelligence, technical auditing and AI-readiness on Cloudflare's free tier.",
+  "description": "FRISQ: website and application security audit. React frontend on Vercel, Vercel Functions API, Supabase PostgreSQL.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -14,9 +14,8 @@
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
     "test:all": "npm run typecheck && npm run lint && npm test && npm run test:integration && npm run build && npm run test:e2e",
-    "db:migrate:local": "wrangler d1 migrations apply webdoc --local",
-    "db:migrate:remote": "wrangler d1 migrations apply webdoc --remote",
-    "deploy": "npm run build && wrangler deploy",
+    "db:push": "supabase db push",
+    "deploy": "vercel deploy --prod",
     "dev:local": "python start_local.py",
     "test:security": "python -m unittest discover -s security -p test_*.py"
   },
@@ -24,6 +23,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource/exo-2": "^5.3.0",
     "lucide-react": "^1.55.0",
+    "pg": "^8.16.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router-dom": "^7.18.4",
@@ -31,12 +31,12 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
-    "@cloudflare/vite-plugin": "^1.63.1",
-    "@cloudflare/workers-types": "^5.20261012.1",
+    "@electric-sql/pglite": "^0.3.2",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.6.5",
+    "@types/pg": "^8.15.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
@@ -47,7 +47,6 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.1",
     "vite": "^8.3.4",
-    "vitest": "^5.0.3",
-    "wrangler": "^4.149.0"
+    "vitest": "^5.0.3"
   }
 }

@@ -17,7 +17,8 @@ async function authenticate(request: Request, env: Env): Promise<Caller> {
   const parsed = workspaceKeySchema.safeParse(m?.[1]);
   if (!parsed.success) throw new HttpError(401, 'unauthorized', 'A valid workspace key is required. Reload FRISQ to create one.');
   const ownerHash = await sha256Hex(parsed.data);
-  const ip = request.headers.get('cf-connecting-ip') ?? 'local';
+  // x-vercel-forwarded-for is set by Vercel's edge from the TCP peer, so clients cannot choose it. Local development has none.
+  const ip = request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() || 'local';
   const ipHash = (await sha256Hex(`${env.IP_HASH_SALT ?? ''}|${ip}|${new Date().toISOString().slice(0, 10)}`)).slice(0, 16);
   return { ownerHash, ipHash };
 }
@@ -91,4 +92,4 @@ export default {
       return errorResponse(e);
     }
   },
-} satisfies ExportedHandler<Env>;
+};

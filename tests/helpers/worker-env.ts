@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { getPlatformProxy } from 'wrangler';
+import { PGlite } from '@electric-sql/pglite';
 import type { Env } from '../../worker/env';
+import { createDb, type SqlExecutor } from '../../worker/sql';
 import worker from '../../worker/index';
 
 export interface TestEnv {
@@ -9,20 +10,31 @@ export interface TestEnv {
   dispose: () => Promise<void>;
 }
 
-/** Real local D1 (Miniflare/SQLite) with the project's migrations applied; state is in-memory per test file. */
+type Q = Pick<PGlite, 'query' | 'transaction'>;
+
+function pgliteExecutor(pg: PGlite): SqlExecutor {
+  const wrap = (q: Q): SqlExecutor => ({
+    async query(text, params) {
+      const r = await q.query<Record<string, unknown>>(text, params as unknown[]);
+      return { rows: r.rows, rowCount: r.affectedRows ?? r.rows.length };
+    },
+    transaction: (fn) => q.transaction((tx) => fn(wrap(tx as unknown as Q))),
+  });
+  return wrap(pg);
+}
+
+/**
+ * Real PostgreSQL semantics (PGlite, in memory) with the project's Supabase migrations applied. Roles anon and authenticated
+ * are created so the migration's REVOKE statements run as they do on Supabase. State is per test environment.
+ */
 export async function makeEnv(extra: Partial<Env> = {}): Promise<TestEnv> {
-  const proxy = await getPlatformProxy<Env>({ configPath: join(process.cwd(), 'wrangler.jsonc'), persist: false });
-  const dir = join(process.cwd(), 'migrations');
+  const pg = new PGlite();
+  await pg.exec('create role anon nologin; create role authenticated nologin;');
+  const dir = join(process.cwd(), 'supabase', 'migrations');
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) {
-    const sql = readFileSync(join(dir, file), 'utf8')
-      .split('\n')
-      .filter((l) => !l.trim().startsWith('--'))
-      .join('\n');
-    for (const stmt of sql.split(/;\s*(?:\n|$)/).map((s) => s.trim()).filter(Boolean)) {
-      await proxy.env.DB.prepare(stmt).run();
-    }
+    await pg.exec(readFileSync(join(dir, file), 'utf8'));
   }
-  return { env: { ...proxy.env, ...extra } as Env, dispose: () => proxy.dispose() };
+  return { env: { DB: createDb(pgliteExecutor(pg)), ...extra } as Env, dispose: () => pg.close() };
 }
 
 export const newKey = (): string => {

@@ -61,7 +61,7 @@ function toScanEvents(scanId: string, startSeq: number, events: EngineEvent[], p
   return fitted.map((e, i) => ({ scanId, seq: startSeq + i + 1, ts: e.ts, stage: e.stage, status: e.status, message: e.message, ...(e.evidence ? { evidence: e.evidence } : {}), progress }));
 }
 
-/** Serialises a report, shedding bulk evidence if it would not fit a D1 row. */
+/** Serialises a report, shedding bulk evidence if it would not fit a database row. */
 export function serializeReport(report: ScanReport): string {
   let json = JSON.stringify(report);
   if (json.length <= STORAGE_LIMITS.maxResultBytes) return json;

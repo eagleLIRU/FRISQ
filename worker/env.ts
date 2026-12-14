@@ -1,7 +1,9 @@
 import { DEFAULT_QUOTAS, STORAGE_LIMITS } from '../shared/constants';
+import type { Db } from './sql';
 
 export interface Env {
-  DB: D1Database;
+  /** Server-side database handle (PostgreSQL via Supabase). See worker/runtime.ts. */
+  DB: Db;
   DAILY_SCAN_LIMIT_GLOBAL?: string;
   DAILY_SCAN_LIMIT_OWNER?: string;
   DAILY_SCAN_LIMIT_IP?: string;

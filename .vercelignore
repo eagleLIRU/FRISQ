@@ -1,0 +1,17 @@
+# Not deployed: local scanner bridge, Python tooling, evidence and generated files.
+security/
+files/
+docs/evidence/
+e2e-evidence/
+tests/
+scripts/e2e-server.mjs
+*.py
+*.bat
+*.ps1
+frisq_e2e*.py
+node_modules/
+.wrangler/
+.dev.vars
+.env.local
+.env.*.local
+test-results/

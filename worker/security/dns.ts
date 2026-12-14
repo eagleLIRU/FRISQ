@@ -22,7 +22,7 @@ export interface DohOptions {
 
 /**
  * DNS-over-HTTPS resolver (Cloudflare public resolver, free). Used to inspect every address a hostname
- * resolves to before FRISQ connects, because Workers' fetch() cannot pin a connection to a vetted IP.
+ * resolves to before FRISQ connects, because fetch() cannot pin a connection to a vetted IP.
  * Each lookup spends one unit of the step's subrequest budget. Fails closed on transport/server errors.
  */
 export function createDohResolver(opts: DohOptions): Resolver {
