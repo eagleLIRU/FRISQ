@@ -37,7 +37,7 @@ export async function taskStart(c: StepCtx): Promise<void> {
   }
   c.emit('validate', 'running', 'Validating target URL…');
   const v = validateTargetUrl(cp.startUrl, { allowOrigins: c.deps.allowOrigins });
-  if (!v.ok) {
+  if (v.ok === false) {
     c.emit('validate', 'error', v.message, { code: v.code });
     failStart(c, v.code, v.message);
     return;
@@ -59,7 +59,7 @@ export async function taskStart(c: StepCtx): Promise<void> {
 
   c.emit('connect', 'running', `Connecting to ${v.normalized}…`);
   const out = await tryFetch(c, cp.startUrl, { maxBytes: HTTP_LIMITS.maxHtmlBytes });
-  if (!out.ok) {
+  if (out.ok === false) {
     failStart(c, out.error.code, out.error.message, out.error.hops);
     return;
   }
@@ -94,7 +94,7 @@ export async function taskStart(c: StepCtx): Promise<void> {
   } else if (digest.ok) {
     c.emit('crawl', 'warn', `The start URL is not an HTML page (${res.contentType || 'unknown content type'}), so page-level checks will be skipped.`);
   }
-  if (!digest.ok || !facts) cp.plan = cp.plan.filter((t) => !CRAWL_TASKS.includes(t));
+  if (digest.ok === false || !facts) cp.plan = cp.plan.filter((t) => !CRAWL_TASKS.includes(t));
 }
 
 function reduceRobots(parsed: ParsedRobots): ParsedRobots {
@@ -110,7 +110,7 @@ export async function taskRobots(c: StepCtx): Promise<void> {
   c.emit('robots', 'running', 'Reading robots.txt…');
   const base: RobotsData = { status: 'not_tested', url, httpStatus: null, contentType: '', bytes: 0, parsed: null, invalidLines: 0, truncated: false, groupCount: 0, sitemaps: [], aiBots: [], crawlDelaySec: null };
   const out = await tryFetch(c, url, { maxBytes: HTTP_LIMITS.maxRobotsBytes, accept: 'text/plain,*/*;q=0.5' });
-  if (!out.ok) {
+  if (out.ok === false) {
     cp.site.robots = { ...base, status: 'unreachable', note: `${out.error.code}: ${out.error.message}` };
     c.emit('robots', 'error', `robots.txt could not be retrieved — ${out.error.code}`, { url, code: out.error.code });
     return;
@@ -168,7 +168,7 @@ export async function taskSitemap(c: StepCtx): Promise<void> {
 
   for (const url of candidates) {
     const out = await tryFetch(c, url, { maxBytes: HTTP_LIMITS.maxSitemapBytes, accept: 'application/xml,text/xml,*/*;q=0.5' });
-    if (!out.ok) {
+    if (out.ok === false) {
       last = { ...empty, url, status: 'missing', note: `${out.error.code}: ${out.error.message}` };
       continue;
     }
@@ -252,13 +252,13 @@ export async function taskHttpRedirect(c: StepCtx): Promise<void> {
   const httpUrl = new URL(start.finalUrl);
   httpUrl.protocol = 'http:';
   const v = validateTargetUrl(httpUrl.href, { allowOrigins: c.deps.allowOrigins });
-  if (!v.ok) {
+  if (v.ok === false) {
     cp.site.httpRedirect = { tested: false, status: null, finalUrl: null, skippedReason: `The http:// variant is not scannable (${v.code}).` };
     c.emit('connect', 'info', 'Skipped the http:// redirect probe (variant is not scannable)');
     return;
   }
   const out = await tryFetch(c, v.normalized, { method: 'HEAD', accept: '*/*' });
-  if (!out.ok) {
+  if (out.ok === false) {
     cp.site.httpRedirect = { tested: true, status: null, finalUrl: null, error: `${out.error.code}: ${out.error.message}` };
     c.emit('connect', 'warn', `http:// (port 80) did not answer — ${out.error.code}`, { code: out.error.code });
     return;
@@ -274,7 +274,7 @@ export async function taskSoft404(c: StepCtx): Promise<void> {
   const url = siteUrl(cp, `/webdoc-404-check-${token}`);
   c.emit('crawl', 'running', 'Probing how the site handles non-existent URLs…');
   const out = await tryFetch(c, url, { method: 'GET', skipBody: true, accept: '*/*' });
-  if (!out.ok) {
+  if (out.ok === false) {
     cp.site.soft404 = { tested: true, probeUrl: url, status: null, hops: out.error.hops.length, finalUrl: null, error: out.error.code };
     c.emit('crawl', 'warn', `Not-found probe failed — ${out.error.code}`);
     return;

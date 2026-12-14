@@ -186,7 +186,7 @@ export async function safeFetch(rawUrl: string, opts: SafeFetchOptions, deps: Sa
     let current = rawUrl;
     for (;;) {
       const v = validateTargetUrl(current, { allowOrigins: deps.allowOrigins });
-      if (!v.ok) {
+      if (v.ok === false) {
         throw new SafeFetchError(BLOCKED_CODES.has(v.code) ? 'blocked_target' : 'invalid_url', v.message, hops);
       }
       if (seen.has(v.normalized)) throw new SafeFetchError('redirect_loop', 'Redirect loop detected.', hops);

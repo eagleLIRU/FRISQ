@@ -25,7 +25,7 @@ function pageSummaries(cp: Checkpoint, pageIssues: Record<string, number>): Page
       issues: pageIssues[p.finalUrl] ?? 0,
     };
     if (p.error) s.note = `${p.error.code}: ${p.error.message}`;
-    else if (!p.ok) s.note = `HTTP ${p.status}`;
+    else if (p.ok === false) s.note = `HTTP ${p.status}`;
     else if (!p.isHtml) s.note = `Not HTML (${p.contentType || 'unknown'})`;
     else if (p.truncated) s.note = 'HTML truncated at 1 MB';
     else if (p.facts?.htmlTruncated) s.note = `Only the first part of the HTML (up to ${formatBytes(HTTP_LIMITS.maxParseBytes)}) was analysed`;

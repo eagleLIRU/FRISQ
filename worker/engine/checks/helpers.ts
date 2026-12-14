@@ -59,7 +59,7 @@ export function startPageProblem(ctx: AuditContext): string {
   const s = startPage(ctx);
   if (!s) return 'The start page was not fetched.';
   if (s.error) return `The start page could not be fetched (${s.error.code}).`;
-  if (!s.ok) return `The start URL returned HTTP ${s.status}, so page content was not analysed.`;
+  if (s.ok === false) return `The start URL returned HTTP ${s.status}, so page content was not analysed.`;
   if (!s.isHtml) return `The start URL returned ${s.contentType || 'a non-HTML resource'}, not an HTML page.`;
   return 'No HTML page was available to analyse.';
 }

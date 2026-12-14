@@ -135,7 +135,7 @@ export async function taskPages(c: StepCtx): Promise<void> {
     c.emit('crawl', 'running', `Inspecting ${path} (depth ${item.depth})…`);
     const out = await tryFetch(c, item.url, { maxBytes: HTTP_LIMITS.maxHtmlBytes });
     cp.counters.pagesFetched += 1;
-    if (!out.ok) {
+    if (out.ok === false) {
       cp.pages.push(failedDigest(item.url, item.depth, item.via, out.error.code, out.error.message, out.error.hops));
       c.emit('crawl', 'error', `${path} — ${out.error.code}: ${cleanText(out.error.message, 120)}`, { url: item.url, code: out.error.code });
       return;
@@ -231,7 +231,7 @@ export async function taskExtras(c: StepCtx): Promise<void> {
   const canon = new Set<string>();
   for (const p of cp.pages) {
     const f = p.facts;
-    if (!p.ok || !f || f.canonicalCount !== 1 || !f.canonical) continue;
+    if (p.ok === false || !f || f.canonicalCount !== 1 || !f.canonical) continue;
     const k = urlKey(f.canonical);
     if (k === urlKey(p.finalUrl) || fetched.has(k) || !isInternalUrl(cp.startUrl, f.canonical)) continue;
     if (canon.size < 5) canon.add(f.canonical);

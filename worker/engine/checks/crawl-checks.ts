@@ -373,7 +373,7 @@ const canonicalTarget: CheckFn = (ctx) => {
     const probe = ctx.site.canonicalProbes.find((q) => comparableUrl(q.url) === comparableUrl(c));
     if (known) {
       examined++;
-      if (!known.ok) {
+      if (known.ok === false) {
         problems.push(`${pathOf(p.finalUrl)} → canonical ${ev(c, 100)} returns ${known.status || known.error?.code}`);
         affected.push(p.finalUrl);
       } else if (/noindex/.test(known.xRobots) || (known.facts?.metaRobots.includes('noindex') ?? false)) {

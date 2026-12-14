@@ -37,7 +37,7 @@ export function createDohResolver(opts: DohOptions): Resolver {
     } catch {
       throw new SafeFetchError('dns_unavailable', 'DNS lookup failed.');
     }
-    if (!res.ok) throw new SafeFetchError('dns_unavailable', `DNS resolver returned HTTP ${res.status}.`);
+    if (res.ok === false) throw new SafeFetchError('dns_unavailable', `DNS resolver returned HTTP ${res.status}.`);
     let json: DohResponse;
     try {
       json = (await res.json()) as DohResponse;

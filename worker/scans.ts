@@ -104,7 +104,7 @@ export async function getConfig(env: Env, caller: Caller, now = Date.now()): Pro
 
 export async function createScan(env: Env, caller: Caller, input: { url: string; mode: ScanMode; baselineScanId?: string | undefined }, now = Date.now()): Promise<ScanSummary> {
   const v = validateTargetUrl(input.url, { allowOrigins: parseAllowOrigins(env) });
-  if (!v.ok) throw new HttpError(400, v.code, v.message);
+  if (v.ok === false) throw new HttpError(400, v.code, v.message);
   // hostname plus port: identical to the hostname in production (only ports 80/443 are allowed).
   const siteHost = v.url.host.toLowerCase();
 

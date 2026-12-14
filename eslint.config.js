@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', '.wrangler', 'node_modules', 'test-results', 'playwright-report', 'graphify-out', 'coverage'] },
+  { ignores: ['dist', '.vercel', 'node_modules', 'test-results', 'playwright-report', 'graphify-out', 'coverage'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
