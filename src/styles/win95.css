@@ -576,7 +576,7 @@
 }
 .w95-recent small {
   font-size: 14px;
-  color: var(--shade);
+  color: var(--ink);
 }
 .w95-recent .w95-thumb {
   width: 46px;

@@ -3,6 +3,7 @@ import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION, STEP_LIMITS, STORAGE_LIMITS,
 import type { ScanEvent, ScanReport, ScanStatus, ScanSummary } from '../shared/types';
 import type { EngineDeps } from './engine/context';
 import { createDohResolver } from './security/dns';
+import { createPinnedFetch } from './security/pinned-fetch';
 import { buildReport } from './engine/finalize';
 import { createCheckpoint, describeNext, requestStop, runStep } from './engine/engine';
 import type { Checkpoint, EngineEvent } from './engine/types';
@@ -22,7 +23,7 @@ export interface Caller {
 
 export function engineDeps(env: Env): EngineDeps {
   return {
-    fetch: (input, init) => fetch(input, init),
+    fetch: createPinnedFetch(parseAllowOrigins(env)),
     makeResolver: (budget) => createDohResolver({ fetch: (i, init) => fetch(i, init), budget }),
     allowOrigins: parseAllowOrigins(env),
     now: () => Date.now(),

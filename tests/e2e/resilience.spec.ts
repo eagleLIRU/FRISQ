@@ -6,6 +6,8 @@ test.describe('cancellation, interruptions and failures', () => {
     await startScan(page, FIXTURE.big, 'Deep Scan');
     const log = terminalLog(page);
     await expect(log).toContainText('Inspecting /gen/');
+    // Cancel only after one page has been saved, so the partial report has evidence to keep.
+    await expect.poll(async () => ((await log.textContent()) ?? '').match(/Inspecting \/gen\//g)?.length ?? 0, { timeout: 30_000 }).toBeGreaterThanOrEqual(2);
     const cancel = page.getByRole('button', { name: 'Cancel scan' });
     await cancel.click();
     // The UI says "cancelling" first; "cancelled" only appears once the backend has confirmed it.
@@ -19,7 +21,8 @@ test.describe('cancellation, interruptions and failures', () => {
     await expect(page.getByText('Cancelled scan')).toBeVisible();
     await expect(page.getByText(/unfinished checks are marked as not tested/)).toBeVisible();
     await page.getByRole('tab', { name: /^Pages/ }).click();
-    expect(await page.getByRole('table').getByRole('row').count()).toBeGreaterThan(1);
+    // The table renders after the tab switch; wait for a data row rather than counting immediately.
+    await expect(page.getByRole('table').getByRole('row').nth(1)).toBeVisible();
   });
 
   test('a lost connection is retried, reported in the terminal, and the scan resumes', async ({ page, context }) => {
