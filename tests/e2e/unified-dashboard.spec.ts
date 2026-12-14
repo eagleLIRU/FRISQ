@@ -19,7 +19,7 @@ test('unified dashboard routes and honest local tool availability', async ({page
   await page.getByRole('link',{name:/Application Audit Discover/}).click();
   await expect(page.getByLabel('Target type')).toHaveValue('online');
   await expect(page.getByLabel('Application URL')).toBeVisible();
-  await expect(page.getByLabel('Audit objective')).toHaveValue('Full End-to-End Audit');
+  await expect(page.getByRole('group',{name:'Select one objective'}).getByRole('radio',{name:'Full End-to-End Audit'})).toBeChecked();
   await expect(page.getByRole('checkbox',{name:/I own this target/})).not.toBeChecked();
   await page.getByLabel('Target type').selectOption('folder');
   await expect(page.getByLabel('Absolute project folder')).toBeVisible();
@@ -45,7 +45,7 @@ test('online application sends authorised URL directly to local audit API', asyn
   });
   await page.goto('/local?kind=online');
   await page.getByLabel('Application URL').fill('https://example.com');
-  await page.getByLabel('Audit objective').selectOption('Specific functionality');
+  await page.getByRole('group',{name:'Select one objective'}).getByRole('radio',{name:'Specific functionality'}).check();
   await page.getByLabel('Additional instructions (optional)').fill('Review login.');
   await expect(page.getByRole('button',{name:/Start audit/})).toBeDisabled();
   await page.getByRole('checkbox',{name:/I own this target/}).check();

@@ -19,7 +19,8 @@ test.describe('cancellation, interruptions and failures', () => {
     await expect(page.getByText('Cancelled scan')).toBeVisible();
     await expect(page.getByText(/unfinished checks are marked as not tested/)).toBeVisible();
     await page.getByRole('tab', { name: /^Pages/ }).click();
-    expect(await page.getByRole('table').getByRole('row').count()).toBeGreaterThan(1);
+    // Web-first assertion: the Pages panel renders after the tab switch, so wait for a header row plus at least one page row.
+    await expect(page.getByRole('table').getByRole('row').nth(1)).toBeVisible();
   });
 
   test('a lost connection is retried, reported in the terminal, and the scan resumes', async ({ page, context }) => {
