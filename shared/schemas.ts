@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MAX_URL_LENGTH, SCAN_MODES, WORKSPACE_KEY_RE } from './constants';
+import { MAX_URL_LENGTH, SCAN_MODES, WORKSPACE_KEY_RE } from './constants.js';
 
 export const workspaceKeySchema = z.string().regex(WORKSPACE_KEY_RE, 'Invalid workspace key');
 

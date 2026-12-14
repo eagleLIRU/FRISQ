@@ -495,7 +495,7 @@
 }
 .w95-meta {
   font: 15px/1.55 var(--type);
-  color: var(--shade);
+  color: var(--color-faint);
 }
 .w95-article h2 {
   margin-top: 8px;
@@ -576,7 +576,7 @@
 }
 .w95-recent small {
   font-size: 14px;
-  color: var(--shade);
+  color: var(--ink);
 }
 .w95-recent .w95-thumb {
   width: 46px;

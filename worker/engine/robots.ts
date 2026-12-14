@@ -1,4 +1,4 @@
-import { AI_BOTS, type AiBotPurpose } from '../../shared/ai-bots';
+import { AI_BOTS, type AiBotPurpose } from '../../shared/ai-bots.js';
 
 /** robots.txt parsing and matching following RFC 9309 semantics (longest match wins; Allow wins ties). */
 

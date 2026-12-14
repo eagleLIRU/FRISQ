@@ -1,5 +1,5 @@
-import { ALLOWED_PORTS, MAX_URL_LENGTH } from '../../shared/constants';
-import { isIpLiteral, isPublicIp } from './ip';
+import { ALLOWED_PORTS, MAX_URL_LENGTH } from '../../shared/constants.js';
+import { isIpLiteral, isPublicIp } from './ip.js';
 
 export type UrlErrorCode =
   | 'empty'

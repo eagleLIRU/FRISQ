@@ -1,6 +1,7 @@
-import { guard } from './db';
-import type { Quotas } from './env';
-import { HttpError } from './http';
+import { guard } from './db.js';
+import type { Quotas } from './env.js';
+import { HttpError } from './http.js';
+import type { Db, Statement } from './sql.js';
 
 export const dayKey = (now: number): string => new Date(now).toISOString().slice(0, 10);
 
@@ -17,7 +18,7 @@ export interface UsageScopes {
 
 export const scopesFor = (ownerHash: string, ipHash: string): UsageScopes => ({ global: 'global', owner: `owner:${ownerHash.slice(0, 16)}`, ip: `ip:${ipHash}` });
 
-export async function readUsage(db: D1Database, day: string, scopes: UsageScopes): Promise<{ global: number; owner: number; ip: number }> {
+export async function readUsage(db: Db, day: string, scopes: UsageScopes): Promise<{ global: number; owner: number; ip: number }> {
   const res = await guard(() =>
     db.prepare('SELECT scope, count FROM usage_counters WHERE day = ? AND scope IN (?, ?, ?)').bind(day, scopes.global, scopes.owner, scopes.ip).all<{ scope: string; count: number }>(),
   );
@@ -25,7 +26,7 @@ export async function readUsage(db: D1Database, day: string, scopes: UsageScopes
   return { global: by.get(scopes.global) ?? 0, owner: by.get(scopes.owner) ?? 0, ip: by.get(scopes.ip) ?? 0 };
 }
 
-export function pruneOldUsage(db: D1Database, day: string): D1PreparedStatement {
+export function pruneOldUsage(db: Db, day: string): Statement {
   return db.prepare('DELETE FROM usage_counters WHERE day < ?').bind(day);
 }
 
@@ -37,14 +38,14 @@ function quotaError(which: 'global' | 'owner' | 'ip', limits: Quotas, now: numbe
   return new HttpError(429, 'ip_daily_limit', `This network has reached the daily limit of ${limits.ipDaily} scans. The limit resets at ${resets} UTC.`, { retryAfterSeconds });
 }
 
-const RESERVE_SQL = 'INSERT INTO usage_counters (day, scope, count) VALUES (?, ?, 1) ON CONFLICT(day, scope) DO UPDATE SET count = count + 1 WHERE count < ?';
+const RESERVE_SQL = 'INSERT INTO usage_counters (day, scope, count) VALUES (?, ?, 1) ON CONFLICT (day, scope) DO UPDATE SET count = usage_counters.count + 1 WHERE usage_counters.count < ?';
 
 /**
  * Atomically claims one scan from each daily counter. Each counter is incremented only while it is below its limit
  * (a single conditional upsert), so a burst of parallel requests cannot overshoot a limit the way read-then-increment would.
  * If any counter is exhausted, the ones already claimed are given back and a 429 is thrown.
  */
-export async function reserveQuota(db: D1Database, day: string, scopes: UsageScopes, limits: Quotas, now: number): Promise<void> {
+export async function reserveQuota(db: Db, day: string, scopes: UsageScopes, limits: Quotas, now: number): Promise<void> {
   const claims: Array<{ which: 'global' | 'owner' | 'ip'; scope: string; limit: number }> = [
     { which: 'global', scope: scopes.global, limit: limits.globalDaily },
     { which: 'owner', scope: scopes.owner, limit: limits.ownerDaily },
@@ -61,6 +62,6 @@ export async function reserveQuota(db: D1Database, day: string, scopes: UsageSco
 }
 
 /** Gives back claims made by reserveQuota (used when the scan could not be created after all). */
-export async function releaseQuota(db: D1Database, day: string, scopes: string[]): Promise<void> {
+export async function releaseQuota(db: Db, day: string, scopes: string[]): Promise<void> {
   await guard(() => db.batch(scopes.map((s) => db.prepare('UPDATE usage_counters SET count = count - 1 WHERE day = ? AND scope = ? AND count > 0').bind(day, s))));
 }

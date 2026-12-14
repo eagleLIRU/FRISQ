@@ -96,6 +96,8 @@ test.describe('settings, scoring and history pages', () => {
 
   test('keyboard users can operate the dashboard and see focus', async ({ page }) => {
     await page.goto('/?view=website');
+    // Wait for the app to hydrate so the first Tab lands on the skip link.
+    await expect(page.getByLabel('Website URL')).toBeVisible();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
     await page.keyboard.press('Enter');

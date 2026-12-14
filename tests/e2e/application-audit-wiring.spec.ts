@@ -35,7 +35,7 @@ test('online URL correction, target switching and audit controls send consistent
   await url.press('Tab');
   await expect(url).toHaveValue('https://example.com');
   await expect(page.getByText('URL format corrected.',{exact:false})).toBeVisible();
-  await page.getByLabel('Audit objective',{exact:true}).selectOption('Functional testing');
+  await page.getByRole('radio',{name:'Functional testing',exact:true}).check();
   await page.getByLabel('Additional instructions (optional)').fill('Review login.');
   await expect(start).toBeDisabled();
   await permission.check();
@@ -56,7 +56,7 @@ test('online URL correction, target switching and audit controls send consistent
   expect(requests.at(-1)?.path).toMatch(/\/jobs$/);
   expect(requests.at(-1)?.body).toMatchObject({kind:'runtime',target:'https://example.com',origin:'https://example.com',environment:'production',advanced:{target_mode:'online',public_discovery_enabled:true,allow_journey_mutations:false}});
 
-  await page.getByLabel('Environment',{exact:true}).selectOption('staging');
+  await page.getByRole('combobox',{name:'Environment',exact:true}).selectOption('staging');
   await expect(permission).not.toBeChecked();
   await page.getByText('Included checks',{exact:true}).first().click();
   await expect(page.getByRole('checkbox',{name:/Playwright — user journeys/})).toBeChecked();

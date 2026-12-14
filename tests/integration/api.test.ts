@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { acquireLease, releaseLease } from '../../worker/db';
+import type { Statement } from '../../worker/sql';
 import { startAllFixtures, type Fixture, type FixtureKind } from '../fixtures/site-server';
 import { call, driveToEnd, makeEnv, newKey, type TestEnv } from '../helpers/worker-env';
 
@@ -389,7 +390,7 @@ describe('quotas and resource controls', () => {
       const first = await call(t.env, 'POST', '/api/scans', { key, body: { url: `${fx.main.origin}/`, mode: 'quick' } });
       const owner = (await t.env.DB.prepare('SELECT owner_hash FROM scans WHERE id = ?').bind(first.body.scan.id).first<{ owner_hash: string }>())!.owner_hash;
       const now = Date.now();
-      const stmts = [] as D1PreparedStatement[];
+      const stmts = [] as Statement[];
       for (let i = 0; i < 45; i++) {
         stmts.push(t.env.DB.prepare("INSERT INTO scans (id, owner_hash, url, host, mode, status, config_json, scoring_version, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(), owner, `http://127.0.0.1:4600/${i}`, '127.0.0.1:4600', 'quick', 'completed', '{}', '1.0.0', now - i * 1000 - 10_000, now));
       }

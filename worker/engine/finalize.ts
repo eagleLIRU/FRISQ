@@ -1,11 +1,11 @@
-import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION } from '../../shared/constants';
-import { buildFindings, countStatuses, scoreResults } from '../../shared/scoring';
-import { cleanText, formatBytes, plural } from '../../shared/text';
-import type { CheckResult, PageSummary, ScanReport, ScanScope, ScanStatus, SiteSummary } from '../../shared/types';
-import type { StepCtx } from './context';
-import { detectTechnologies } from './digest';
-import { countChecks, evaluateChecks } from './checks';
-import type { Checkpoint } from './types';
+import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION } from '../../shared/constants.js';
+import { buildFindings, countStatuses, scoreResults } from '../../shared/scoring.js';
+import { cleanText, formatBytes, plural } from '../../shared/text.js';
+import type { CheckResult, PageSummary, ScanReport, ScanScope, ScanStatus, SiteSummary } from '../../shared/types.js';
+import type { StepCtx } from './context.js';
+import { detectTechnologies } from './digest.js';
+import { countChecks, evaluateChecks } from './checks/index.js';
+import type { Checkpoint } from './types.js';
 
 function pageSummaries(cp: Checkpoint, pageIssues: Record<string, number>): PageSummary[] {
   return cp.pages.map((p) => {
@@ -25,7 +25,7 @@ function pageSummaries(cp: Checkpoint, pageIssues: Record<string, number>): Page
       issues: pageIssues[p.finalUrl] ?? 0,
     };
     if (p.error) s.note = `${p.error.code}: ${p.error.message}`;
-    else if (!p.ok) s.note = `HTTP ${p.status}`;
+    else if (p.ok === false) s.note = `HTTP ${p.status}`;
     else if (!p.isHtml) s.note = `Not HTML (${p.contentType || 'unknown'})`;
     else if (p.truncated) s.note = 'HTML truncated at 1 MB';
     else if (p.facts?.htmlTruncated) s.note = `Only the first part of the HTML (up to ${formatBytes(HTTP_LIMITS.maxParseBytes)}) was analysed`;

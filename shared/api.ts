@@ -1,6 +1,6 @@
-import type { Comparison } from './compare';
-import type { ScanMode } from './constants';
-import type { ScanEvent, ScanReport, ScanSummary } from './types';
+import type { Comparison } from './compare.js';
+import type { ScanMode } from './constants.js';
+import type { ScanEvent, ScanReport, ScanSummary } from './types.js';
 
 /** Request/response shapes shared by the Worker and the web client. */
 

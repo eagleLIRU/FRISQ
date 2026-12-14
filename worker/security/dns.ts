@@ -1,5 +1,5 @@
-import { isIpLiteral } from './ip';
-import { SafeFetchError, type RequestBudget, type Resolver } from './safe-fetch';
+import { isIpLiteral } from './ip.js';
+import { SafeFetchError, type RequestBudget, type Resolver } from './safe-fetch.js';
 
 const DOH_ENDPOINT = 'https://cloudflare-dns.com/dns-query';
 const TYPE_CODES = { A: 1, AAAA: 28 } as const;
@@ -22,7 +22,7 @@ export interface DohOptions {
 
 /**
  * DNS-over-HTTPS resolver (Cloudflare public resolver, free). Used to inspect every address a hostname
- * resolves to before FRISQ connects, because Workers' fetch() cannot pin a connection to a vetted IP.
+ * resolves to before FRISQ connects, because fetch() cannot pin a connection to a vetted IP.
  * Each lookup spends one unit of the step's subrequest budget. Fails closed on transport/server errors.
  */
 export function createDohResolver(opts: DohOptions): Resolver {
@@ -37,7 +37,7 @@ export function createDohResolver(opts: DohOptions): Resolver {
     } catch {
       throw new SafeFetchError('dns_unavailable', 'DNS lookup failed.');
     }
-    if (!res.ok) throw new SafeFetchError('dns_unavailable', `DNS resolver returned HTTP ${res.status}.`);
+    if (res.ok === false) throw new SafeFetchError('dns_unavailable', `DNS resolver returned HTTP ${res.status}.`);
     let json: DohResponse;
     try {
       json = (await res.json()) as DohResponse;

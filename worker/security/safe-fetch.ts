@@ -1,6 +1,6 @@
-import { HTTP_LIMITS } from '../../shared/constants';
-import { isIpLiteral, isPublicIp } from './ip';
-import { validateTargetUrl, type UrlErrorCode } from './url';
+import { HTTP_LIMITS } from '../../shared/constants.js';
+import { isIpLiteral, isPublicIp } from './ip.js';
+import { validateTargetUrl, type UrlErrorCode } from './url.js';
 
 export type SafeFetchErrorCode =
   | 'blocked_target'
@@ -186,7 +186,7 @@ export async function safeFetch(rawUrl: string, opts: SafeFetchOptions, deps: Sa
     let current = rawUrl;
     for (;;) {
       const v = validateTargetUrl(current, { allowOrigins: deps.allowOrigins });
-      if (!v.ok) {
+      if (v.ok === false) {
         throw new SafeFetchError(BLOCKED_CODES.has(v.code) ? 'blocked_target' : 'invalid_url', v.message, hops);
       }
       if (seen.has(v.normalized)) throw new SafeFetchError('redirect_loop', 'Redirect loop detected.', hops);
@@ -208,6 +208,8 @@ export async function safeFetch(rawUrl: string, opts: SafeFetchOptions, deps: Sa
         });
       } catch (e) {
         if (isAbort(e) || controller.signal.aborted) throw new SafeFetchError('timeout', `Request timed out after ${timeoutMs} ms.`, hops);
+        // The connection-pinned fetch refuses a host at connect time if DNS now points somewhere private (rebinding).
+        if (e instanceof SafeFetchError) throw new SafeFetchError(e.code, e.message, hops);
         throw new SafeFetchError('network_error', e instanceof Error ? e.message : 'Network error', hops);
       }
 

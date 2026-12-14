@@ -4,7 +4,7 @@ import { Button } from '../components/Button';
 import { DrillGroups } from '../components/DrillGroups';
 import { Win } from '../components/win95/Chrome';
 import { TabPanel, Tabs } from '../components/Tabs';
-import { localApi, activeJob, storeWebsiteLink, type Environment, type LocalJob, type Project, type StartInput, type ToolInfo } from '../lib/localApi';
+import { localApi, activeJob, storeWebsiteLink, type IntelligenceResult, type Environment, type LocalJob, type Project, type StartInput, type ToolInfo } from '../lib/localApi';
 import { api } from '../lib/api';
 import { useConfig } from '../lib/config';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
@@ -43,7 +43,7 @@ export default function LocalWorkspace() {
   const [objective,setObjective]=useState<Objective>('Full End-to-End Audit');const [instructions,setInstructions]=useState('');
   const [target,setTarget]=useState('');const [name,setName]=useState('');const [origin,setOrigin]=useState('');
   const [environment,setEnvironment]=useState<Environment>(initialOnline?'production':'local');const [selected,setSelected]=useState<string[]>(initialOnline?[]:params.get('kind')==='runtime'?RUNTIME:SOURCE);const [advanced,setAdvanced]=useState(EXAMPLE);
-  const [understanding,setUnderstanding]=useState<string[]>(Array(6).fill(''));const [intelligenceEnabled,setIntelligenceEnabled]=useState(true);const [intelligencePreview,setIntelligencePreview]=useState<import('../lib/localApi').IntelligenceResult|null>(null);
+  const [understanding,setUnderstanding]=useState<string[]>(Array(6).fill(''));const [intelligenceEnabled,setIntelligenceEnabled]=useState(true);const [intelligencePreview,setIntelligencePreview]=useState<IntelligenceResult|null>(null);
   const [visible,setVisible]=useState(false);const [spider,setSpider]=useState(false);const [isolated,setIsolated]=useState(false);const [egress,setEgress]=useState(false);const [mutations,setMutations]=useState(false);
   const [website,setWebsite]=useState<ScanMode|'none'>('none');const [authorized,setAuthorized]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');
   const reload=async()=>{

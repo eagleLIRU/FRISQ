@@ -1,8 +1,8 @@
-import { comparableUrl, formatDuration, pathOf, plural } from '../../../shared/text';
-import { isInternalUrl } from '../../security/url';
-import { evaluateRobots } from '../robots';
-import { parseXRobotsTag, detectTechnologies } from '../digest';
-import { ev, htmlPages, isStart, notApplicable, notTested, pageCheck, startPage, startPageProblem, type AuditContext, type Outcome } from './helpers';
+import { comparableUrl, formatDuration, pathOf, plural } from '../../../shared/text.js';
+import { isInternalUrl } from '../../security/url.js';
+import { evaluateRobots } from '../robots.js';
+import { parseXRobotsTag, detectTechnologies } from '../digest.js';
+import { ev, htmlPages, isStart, notApplicable, notTested, pageCheck, startPage, startPageProblem, type AuditContext, type Outcome } from './helpers.js';
 
 type CheckFn = (ctx: AuditContext) => Outcome;
 
@@ -373,7 +373,7 @@ const canonicalTarget: CheckFn = (ctx) => {
     const probe = ctx.site.canonicalProbes.find((q) => comparableUrl(q.url) === comparableUrl(c));
     if (known) {
       examined++;
-      if (!known.ok) {
+      if (known.ok === false) {
         problems.push(`${pathOf(p.finalUrl)} → canonical ${ev(c, 100)} returns ${known.status || known.error?.code}`);
         affected.push(p.finalUrl);
       } else if (/noindex/.test(known.xRobots) || (known.facts?.metaRobots.includes('noindex') ?? false)) {

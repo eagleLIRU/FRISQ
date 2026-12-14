@@ -1,19 +1,20 @@
-import type { AdvanceResponse, ConfigResponse, EventsResponse, ListScansResponse, NextTask, ReportResponse, ScanResponse } from '../shared/api';
-import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION, STEP_LIMITS, STORAGE_LIMITS, type ScanMode } from '../shared/constants';
-import type { ScanEvent, ScanReport, ScanStatus, ScanSummary } from '../shared/types';
-import type { EngineDeps } from './engine/context';
-import { createDohResolver } from './security/dns';
-import { buildReport } from './engine/finalize';
-import { createCheckpoint, describeNext, requestStop, runStep } from './engine/engine';
-import type { Checkpoint, EngineEvent } from './engine/types';
-import { validateTargetUrl } from './security/url';
+import type { AdvanceResponse, ConfigResponse, EventsResponse, ListScansResponse, NextTask, ReportResponse, ScanResponse } from '../shared/api.js';
+import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION, STEP_LIMITS, STORAGE_LIMITS, type ScanMode } from '../shared/constants.js';
+import type { ScanEvent, ScanReport, ScanStatus, ScanSummary } from '../shared/types.js';
+import type { EngineDeps } from './engine/context.js';
+import { createDohResolver } from './security/dns.js';
+import { createPinnedFetch } from './security/pinned-fetch.js';
+import { buildReport } from './engine/finalize.js';
+import { createCheckpoint, describeNext, requestStop, runStep } from './engine/engine.js';
+import type { Checkpoint, EngineEvent } from './engine/types.js';
+import { validateTargetUrl } from './security/url.js';
 import {
   acquireLease, applyRetention, deleteScansByIds, getEventRows, getOwnedScan, guard, insertEventStatements, isActive, listScanRows, persistStep, releaseLease, toEvent, toSummary,
   type ScanRow,
-} from './db';
-import { parseAllowOrigins, quotasFrom, type Env } from './env';
-import { HttpError } from './http';
-import { dayKey, nextResetAt, pruneOldUsage, readUsage, releaseQuota, reserveQuota, scopesFor } from './quota';
+} from './db.js';
+import { parseAllowOrigins, quotasFrom, type Env } from './env.js';
+import { HttpError } from './http.js';
+import { dayKey, nextResetAt, pruneOldUsage, readUsage, releaseQuota, reserveQuota, scopesFor } from './quota.js';
 
 export interface Caller {
   ownerHash: string;
@@ -22,7 +23,7 @@ export interface Caller {
 
 export function engineDeps(env: Env): EngineDeps {
   return {
-    fetch: (input, init) => fetch(input, init),
+    fetch: createPinnedFetch(parseAllowOrigins(env)),
     makeResolver: (budget) => createDohResolver({ fetch: (i, init) => fetch(i, init), budget }),
     allowOrigins: parseAllowOrigins(env),
     now: () => Date.now(),
@@ -61,7 +62,7 @@ function toScanEvents(scanId: string, startSeq: number, events: EngineEvent[], p
   return fitted.map((e, i) => ({ scanId, seq: startSeq + i + 1, ts: e.ts, stage: e.stage, status: e.status, message: e.message, ...(e.evidence ? { evidence: e.evidence } : {}), progress }));
 }
 
-/** Serialises a report, shedding bulk evidence if it would not fit a D1 row. */
+/** Serialises a report, shedding bulk evidence if it would not fit a database row. */
 export function serializeReport(report: ScanReport): string {
   let json = JSON.stringify(report);
   if (json.length <= STORAGE_LIMITS.maxResultBytes) return json;
@@ -103,7 +104,7 @@ export async function getConfig(env: Env, caller: Caller, now = Date.now()): Pro
 
 export async function createScan(env: Env, caller: Caller, input: { url: string; mode: ScanMode; baselineScanId?: string | undefined }, now = Date.now()): Promise<ScanSummary> {
   const v = validateTargetUrl(input.url, { allowOrigins: parseAllowOrigins(env) });
-  if (!v.ok) throw new HttpError(400, v.code, v.message);
+  if (v.ok === false) throw new HttpError(400, v.code, v.message);
   // hostname plus port: identical to the hostname in production (only ports 80/443 are allowed).
   const siteHost = v.url.host.toLowerCase();
 

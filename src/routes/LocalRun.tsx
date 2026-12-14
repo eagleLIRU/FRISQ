@@ -30,6 +30,8 @@ function ScannerList({results}:{results:ScannerResult[]}){return <div className=
 function LiveEvidence({detail}:{detail:JobDetail}) {
   const latest=detail.events.at(-1);
   const scanners=['frisq','gitleaks-git','gitleaks-dir','semgrep','trivy','zap','playwright','playwright-journeys','application-intelligence'];
+  // Only the elapsed-time display reads the clock, and the first value is taken when the view mounts.
+  // eslint-disable-next-line react-hooks/purity
   const [clock,setClock]=useState(Date.now());
   useEffect(()=>{const timer=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(timer);},[]);
   const elapsed=Math.max(0,Math.floor(((activeJob(detail.job.state)?clock:latest?Date.parse(latest.timestamp):clock)-Date.parse(detail.job.created))/1000));

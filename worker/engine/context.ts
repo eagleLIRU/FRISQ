@@ -1,8 +1,8 @@
-import { HTTP_LIMITS, MODE_LIMITS, STEP_LIMITS, type ModeLimits } from '../../shared/constants';
-import type { EventStage, EventStatus } from '../../shared/types';
-import { comparableUrl } from '../../shared/text';
-import { RequestBudget, SafeFetchError, safeFetch, type Resolver, type SafeFetchDeps, type SafeFetchOptions, type SafeFetchResult } from '../security/safe-fetch';
-import type { Checkpoint, EngineEvent, ProbeResult } from './types';
+import { HTTP_LIMITS, MODE_LIMITS, STEP_LIMITS, type ModeLimits } from '../../shared/constants.js';
+import type { EventStage, EventStatus } from '../../shared/types.js';
+import { comparableUrl } from '../../shared/text.js';
+import { RequestBudget, SafeFetchError, safeFetch, type Resolver, type SafeFetchDeps, type SafeFetchOptions, type SafeFetchResult } from '../security/safe-fetch.js';
+import type { Checkpoint, EngineEvent, ProbeResult } from './types.js';
 
 /** Everything the engine needs from its environment. Injected so the engine is testable and runtime-agnostic. */
 export interface EngineDeps {
@@ -87,7 +87,7 @@ export async function probe(c: StepCtx, url: string): Promise<ProbeResult> {
     const retry = await tryFetch(c, url, { method: 'GET', skipBody: true, accept: '*/*', timeoutMs: PROBE_TIMEOUT_MS });
     if (retry.ok) out = retry;
   }
-  if (!out.ok) return { url, status: 0, finalUrl: url, hops: out.error.hops.length, error: out.error.code };
+  if (out.ok === false) return { url, status: 0, finalUrl: url, hops: out.error.hops.length, error: out.error.code };
   const x = out.res.headers['x-robots-tag'] ?? '';
   return { url, status: out.res.status, finalUrl: out.res.finalUrl, hops: out.res.hops.length, ...(/noindex|none/i.test(x) ? { noindexHeader: true } : {}) };
 }
