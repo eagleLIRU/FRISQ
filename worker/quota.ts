@@ -1,7 +1,7 @@
-import { guard } from './db';
-import type { Quotas } from './env';
-import { HttpError } from './http';
-import type { Db, Statement } from './sql';
+import { guard } from './db.js';
+import type { Quotas } from './env.js';
+import { HttpError } from './http.js';
+import type { Db, Statement } from './sql.js';
 
 export const dayKey = (now: number): string => new Date(now).toISOString().slice(0, 10);
 

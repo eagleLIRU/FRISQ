@@ -1,5 +1,5 @@
-import { DEFAULT_QUOTAS, STORAGE_LIMITS } from '../shared/constants';
-import type { Db } from './sql';
+import { DEFAULT_QUOTAS, STORAGE_LIMITS } from '../shared/constants.js';
+import type { Db } from './sql.js';
 
 export interface Env {
   /** Server-side database handle (PostgreSQL via Supabase). See worker/runtime.ts. */

@@ -1,6 +1,6 @@
 import pg from 'pg';
-import { createDb, type Db, type SqlExecutor } from './sql';
-import type { Env } from './env';
+import { createDb, type Db, type SqlExecutor } from './sql.js';
+import type { Env } from './env.js';
 
 // BIGINT columns hold millisecond timestamps and byte-sized counters, far below 2^53, so plain numbers are safe.
 // COUNT(*) also returns int8; without this parser node-postgres would return strings.

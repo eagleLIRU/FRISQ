@@ -1,8 +1,8 @@
-import type { CompareResponse } from '../shared/api';
-import { compareReports } from '../shared/compare';
-import { HttpError } from './http';
-import { getReport, type Caller } from './scans';
-import type { Env } from './env';
+import type { CompareResponse } from '../shared/api.js';
+import { compareReports } from '../shared/compare.js';
+import { HttpError } from './http.js';
+import { getReport, type Caller } from './scans.js';
+import type { Env } from './env.js';
 
 export async function compareScans(env: Env, caller: Caller, baselineId: string, currentId: string): Promise<CompareResponse> {
   const [b, c] = await Promise.all([getReport(env, caller, baselineId), getReport(env, caller, currentId)]);

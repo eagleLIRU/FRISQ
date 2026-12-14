@@ -1,13 +1,13 @@
-import { checksForMode } from '../../../shared/checks';
-import { buildFindings, creditFor, effectiveSeverity } from '../../../shared/scoring';
-import { cleanText } from '../../../shared/text';
-import type { CheckDefinition, CheckResult, CheckStatus, Severity } from '../../../shared/types';
-import { AI_CHECKS } from './ai-checks';
-import { CONTENT_CHECKS } from './content-checks';
-import { CRAWL_CHECKS } from './crawl-checks';
-import { notTested, type AuditContext, type Outcome } from './helpers';
+import { checksForMode } from '../../../shared/checks.js';
+import { buildFindings, creditFor, effectiveSeverity } from '../../../shared/scoring.js';
+import { cleanText } from '../../../shared/text.js';
+import type { CheckDefinition, CheckResult, CheckStatus, Severity } from '../../../shared/types.js';
+import { AI_CHECKS } from './ai-checks.js';
+import { CONTENT_CHECKS } from './content-checks.js';
+import { CRAWL_CHECKS } from './crawl-checks.js';
+import { notTested, type AuditContext, type Outcome } from './helpers.js';
 
-export type { AuditContext } from './helpers';
+export type { AuditContext } from './helpers.js';
 export { buildFindings };
 
 const IMPLEMENTATIONS: Record<string, (ctx: AuditContext) => Outcome> = { ...CRAWL_CHECKS, ...CONTENT_CHECKS, ...AI_CHECKS };

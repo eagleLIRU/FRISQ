@@ -1,8 +1,8 @@
-import { comparableUrl, formatDuration, pathOf, plural } from '../../../shared/text';
-import { isInternalUrl } from '../../security/url';
-import { evaluateRobots } from '../robots';
-import { parseXRobotsTag, detectTechnologies } from '../digest';
-import { ev, htmlPages, isStart, notApplicable, notTested, pageCheck, startPage, startPageProblem, type AuditContext, type Outcome } from './helpers';
+import { comparableUrl, formatDuration, pathOf, plural } from '../../../shared/text.js';
+import { isInternalUrl } from '../../security/url.js';
+import { evaluateRobots } from '../robots.js';
+import { parseXRobotsTag, detectTechnologies } from '../digest.js';
+import { ev, htmlPages, isStart, notApplicable, notTested, pageCheck, startPage, startPageProblem, type AuditContext, type Outcome } from './helpers.js';
 
 type CheckFn = (ctx: AuditContext) => Outcome;
 

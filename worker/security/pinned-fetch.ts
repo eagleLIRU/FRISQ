@@ -1,7 +1,7 @@
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { Agent, fetch as undiciFetch } from 'undici';
-import { isIpLiteral, isPublicIp } from './ip';
-import { SafeFetchError } from './safe-fetch';
+import { isIpLiteral, isPublicIp } from './ip.js';
+import { SafeFetchError } from './safe-fetch.js';
 
 type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
 

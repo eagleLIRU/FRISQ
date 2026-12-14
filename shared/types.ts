@@ -1,4 +1,4 @@
-import type { ScanMode } from './constants';
+import type { ScanMode } from './constants.js';
 
 export type CheckStatus = 'passed' | 'failed' | 'warning' | 'not_tested' | 'not_applicable';
 export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info';

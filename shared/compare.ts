@@ -1,5 +1,5 @@
-import { comparableUrl } from './text';
-import type { Category, CheckStatus, Finding, ScanReport, Severity } from './types';
+import { comparableUrl } from './text.js';
+import type { Category, CheckStatus, Finding, ScanReport, Severity } from './types.js';
 
 /**
  * Compares two reports of the same website. Findings are matched by check id (stable across scans).

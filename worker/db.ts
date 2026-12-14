@@ -1,8 +1,8 @@
-import type { ScanMode } from '../shared/constants';
-import { STORAGE_LIMITS } from '../shared/constants';
-import type { ScanEvent, ScanStatus, ScanSummary } from '../shared/types';
-import { HttpError } from './http';
-import type { Db, Statement } from './sql';
+import type { ScanMode } from '../shared/constants.js';
+import { STORAGE_LIMITS } from '../shared/constants.js';
+import type { ScanEvent, ScanStatus, ScanSummary } from '../shared/types.js';
+import { HttpError } from './http.js';
+import type { Db, Statement } from './sql.js';
 
 export interface ScanRow {
   id: string;

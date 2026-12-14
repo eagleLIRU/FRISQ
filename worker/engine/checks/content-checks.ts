@@ -1,5 +1,5 @@
-import { pathOf, plural } from '../../../shared/text';
-import { ev, htmlPages, isStart, notApplicable, pageCheck, type AuditContext, type Outcome } from './helpers';
+import { pathOf, plural } from '../../../shared/text.js';
+import { ev, htmlPages, isStart, notApplicable, pageCheck, type AuditContext, type Outcome } from './helpers.js';
 
 type CheckFn = (ctx: AuditContext) => Outcome;
 

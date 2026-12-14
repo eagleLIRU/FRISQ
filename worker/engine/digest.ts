@@ -1,9 +1,9 @@
-import { cleanText } from '../../shared/text';
-import type { TechIndicator } from '../../shared/types';
-import type { PageFacts } from './html';
-import { isInternalUrl } from '../security/url';
-import type { SafeFetchResult } from '../security/safe-fetch';
-import { KEPT_HEADERS, type DigestFacts, type PageDigest } from './types';
+import { cleanText } from '../../shared/text.js';
+import type { TechIndicator } from '../../shared/types.js';
+import type { PageFacts } from './html.js';
+import { isInternalUrl } from '../security/url.js';
+import type { SafeFetchResult } from '../security/safe-fetch.js';
+import { KEPT_HEADERS, type DigestFacts, type PageDigest } from './types.js';
 
 const SKIP_EXT = /\.(?:pdf|jpe?g|png|gif|webp|avif|svg|ico|bmp|tiff?|zip|gz|tgz|rar|7z|tar|mp3|mp4|webm|mov|avi|wav|ogg|css|js|mjs|json|xml|rss|atom|txt|csv|docx?|xlsx?|pptx?|woff2?|ttf|otf|eot|apk|dmg|exe|msi)$/i;
 

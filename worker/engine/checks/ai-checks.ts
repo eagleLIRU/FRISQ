@@ -1,7 +1,7 @@
-import { AI_BOTS } from '../../../shared/ai-bots';
-import { comparableUrl, pathOf, plural } from '../../../shared/text';
-import { parseXRobotsTag } from '../digest';
-import { ev, htmlPages, notApplicable, notTested, pageCheck, type AuditContext, type Outcome } from './helpers';
+import { AI_BOTS } from '../../../shared/ai-bots.js';
+import { comparableUrl, pathOf, plural } from '../../../shared/text.js';
+import { parseXRobotsTag } from '../digest.js';
+import { ev, htmlPages, notApplicable, notTested, pageCheck, type AuditContext, type Outcome } from './helpers.js';
 
 type CheckFn = (ctx: AuditContext) => Outcome;
 

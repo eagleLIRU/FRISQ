@@ -1,20 +1,20 @@
-import type { AdvanceResponse, ConfigResponse, EventsResponse, ListScansResponse, NextTask, ReportResponse, ScanResponse } from '../shared/api';
-import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION, STEP_LIMITS, STORAGE_LIMITS, type ScanMode } from '../shared/constants';
-import type { ScanEvent, ScanReport, ScanStatus, ScanSummary } from '../shared/types';
-import type { EngineDeps } from './engine/context';
-import { createDohResolver } from './security/dns';
-import { createPinnedFetch } from './security/pinned-fetch';
-import { buildReport } from './engine/finalize';
-import { createCheckpoint, describeNext, requestStop, runStep } from './engine/engine';
-import type { Checkpoint, EngineEvent } from './engine/types';
-import { validateTargetUrl } from './security/url';
+import type { AdvanceResponse, ConfigResponse, EventsResponse, ListScansResponse, NextTask, ReportResponse, ScanResponse } from '../shared/api.js';
+import { HTTP_LIMITS, MODE_LIMITS, SCORING_VERSION, STEP_LIMITS, STORAGE_LIMITS, type ScanMode } from '../shared/constants.js';
+import type { ScanEvent, ScanReport, ScanStatus, ScanSummary } from '../shared/types.js';
+import type { EngineDeps } from './engine/context.js';
+import { createDohResolver } from './security/dns.js';
+import { createPinnedFetch } from './security/pinned-fetch.js';
+import { buildReport } from './engine/finalize.js';
+import { createCheckpoint, describeNext, requestStop, runStep } from './engine/engine.js';
+import type { Checkpoint, EngineEvent } from './engine/types.js';
+import { validateTargetUrl } from './security/url.js';
 import {
   acquireLease, applyRetention, deleteScansByIds, getEventRows, getOwnedScan, guard, insertEventStatements, isActive, listScanRows, persistStep, releaseLease, toEvent, toSummary,
   type ScanRow,
-} from './db';
-import { parseAllowOrigins, quotasFrom, type Env } from './env';
-import { HttpError } from './http';
-import { dayKey, nextResetAt, pruneOldUsage, readUsage, releaseQuota, reserveQuota, scopesFor } from './quota';
+} from './db.js';
+import { parseAllowOrigins, quotasFrom, type Env } from './env.js';
+import { HttpError } from './http.js';
+import { dayKey, nextResetAt, pruneOldUsage, readUsage, releaseQuota, reserveQuota, scopesFor } from './quota.js';
 
 export interface Caller {
   ownerHash: string;

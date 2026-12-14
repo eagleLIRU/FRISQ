@@ -1,6 +1,6 @@
-import { HTTP_LIMITS } from '../../shared/constants';
-import { resolveHttpUrl } from '../security/url';
-import { scanHtml, type HtmlHandlers } from './scan-html';
+import { HTTP_LIMITS } from '../../shared/constants.js';
+import { resolveHttpUrl } from '../security/url.js';
+import { scanHtml, type HtmlHandlers } from './scan-html.js';
 
 /**
  * Single-pass SAX extraction of audit facts from untrusted HTML.

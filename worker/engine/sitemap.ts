@@ -1,4 +1,4 @@
-import { decodeEntities } from './scan-html';
+import { decodeEntities } from './scan-html.js';
 
 export interface SitemapUrl {
   loc: string;

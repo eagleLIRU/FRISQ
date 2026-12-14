@@ -1,8 +1,8 @@
-import type { ScanMode } from '../../shared/constants';
-import type { CheckResult, EventStage, EventStatus } from '../../shared/types';
-import type { AiBotAccessRow, ParsedRobots } from './robots';
-import type { PageFacts } from './html';
-import type { RedirectHop } from '../security/safe-fetch';
+import type { ScanMode } from '../../shared/constants.js';
+import type { CheckResult, EventStage, EventStatus } from '../../shared/types.js';
+import type { AiBotAccessRow, ParsedRobots } from './robots.js';
+import type { PageFacts } from './html.js';
+import type { RedirectHop } from '../security/safe-fetch.js';
 
 /** Response headers worth keeping as audit evidence (everything else is discarded to keep checkpoints small). */
 export const KEPT_HEADERS = [
